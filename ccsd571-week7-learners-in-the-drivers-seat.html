@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learners in the Driver's Seat | CCSD 571</title>
+<meta name="description" content="Week 7 practice with self-directed learning and presentation rehearsal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 571, Week 7</p>
+    <h1>Learners in the driver's seat</h1>
+    <p class="lede">Self-directed learning asks students to take ownership of their growth. Decide who is doing the learning, order the self-directed learning cycle, and rehearse your faculty interview presentation.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 220" role="img" aria-labelledby="artT">
+<title id="artT">A student at the steering wheel of a small car following a road marked with signposts for goals, resources, and reflection, with a staff member waving from the roadside.</title>
+<path d="M0 190 C 90 150, 200 210, 360 160" fill="none" stroke="#E3DDD7" stroke-width="26"/>
+<path d="M0 190 C 90 150, 200 210, 360 160" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 10"/>
+<rect x="110" y="128" width="96" height="36" rx="12" fill="#A8353A"/><path d="M126 128 l14 -22 h40 l14 22z" fill="#7C2429"/>
+<circle cx="132" cy="168" r="11" fill="#2A2422"/><circle cx="186" cy="168" r="11" fill="#2A2422"/>
+<circle cx="158" cy="98" r="9" fill="#2A2422"/>
+<g fill="#2A2422"><rect x="246" y="70" width="4" height="66"/><rect x="300" y="52" width="4" height="70"/><rect x="40" y="92" width="4" height="70"/></g>
+<g fill="#7C2429"><rect x="222" y="58" width="52" height="18" rx="3"/><rect x="276" y="40" width="52" height="18" rx="3"/><rect x="16" y="80" width="52" height="18" rx="3"/></g>
+<g font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle"><text x="248" y="71">GOALS</text><text x="302" y="53">REFLECT</text><text x="42" y="93">NEEDS</text></g>
+<circle cx="76" cy="150" r="8" fill="#5F5650"/><path d="M68 178 q8-22 16 0z" fill="#5F5650"/><path d="M84 152 l10 -12" stroke="#5F5650" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+</header>
+
+<section aria-labelledby="whoH">
+  <h2 id="whoH">Who is doing the learning?</h2>
+  <p>Co-curricular settings are full of chances to build self-directed learning, and full of ways to accidentally do the work for students. Sort each scenario.</p>
+  <ol class="sorter" id="who"></ol>
+  <p class="score" id="whoScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="sdlH">
+  <h2 id="sdlH">The self-directed learning cycle</h2>
+  <p>Self-directed learners take the initiative at each stage of the learning process. Put the stages in order.</p>
+  <ol class="order" id="sdl"></ol>
+  <p class="sr" aria-live="polite" id="sdlLive"></p>
+  <div class="row"><button type="button" class="btn" id="sdlCheck">Check my order</button><button type="button" class="btn ghost" id="sdlReset">Shuffle again</button></div>
+  <div id="sdlFb" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="presH">
+  <h2 id="presH">Rehearse your highlight slides</h2>
+  <p>Check your slides against the limits and the four required items, then run a practice timer.</p>
+  <div class="panel">
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600">I am presenting</legend>
+      <div class="row"><label style="font-weight:400;margin:0"><input type="radio" name="mode" value="ind" checked> On my own (6 slides, 10 minutes)</label>
+      <label style="font-weight:400;margin:0"><input type="radio" name="mode" value="team"> With a partner (12 slides, 20 minutes)</label></div></fieldset>
+    <label for="slides">Number of slides</label>
+    <input type="number" id="slides" min="1" max="40" style="max-width:160px">
+    <p id="slideMsg" aria-live="polite" class="flag"></p>
+    <h3>Do my slides and talk cover...</h3>
+    <ul class="checks" id="pc"></ul>
+  </div>
+  <h3>Practice timer</h3>
+  <p class="out" id="clock" style="font-family:var(--sans);font-size:2rem;font-weight:700;text-align:center" aria-hidden="true">10:00</p>
+  <p id="clockLive" class="sr" aria-live="polite"></p>
+  <div class="row" style="justify-content:center"><button type="button" class="btn" id="tStart">Start timer</button><button type="button" class="btn ghost" id="tReset">Reset timer</button></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="refH">
+  <h2 id="refH">Take it to class</h2>
+  <label for="ref">Name one place in a program you know where staff do the work for students. How could you hand that work back?</label>
+  <textarea id="ref"></textarea>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="cp">Copy my answer</button></div>
+  <p id="cpStatus" class="hint" aria-live="polite"></p>
+</section>
+
+<footer>Azusa Pacific University, CCSD 571: Student Learning in the Co-Curriculum. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+makeSorter('who',[
+ {t:'An advisor fills out a student\'s semester schedule and emails it to them.',a:0,w:'The advisor did the planning. A self-directed approach would coach the student through building it.'},
+ {t:'A student organization president sets goals for the year, finds a mentor, and reviews progress at midyear.',a:1,w:'Setting goals, finding resources, and evaluating progress are the marks of self-directed learning.'},
+ {t:'Staff write the event plan for a club because the officers are busy with midterms.',a:0,w:'Helpful in the moment, but the officers lose the chance to learn planning.'},
+ {t:'An RA asks a resident what they want to get better at this semester and helps them find a campus resource.',a:1,w:'The resident names the learning need; the RA supports rather than directs.'},
+ {t:'A career counselor rewrites a student\'s resume so it looks professional.',a:0,w:'The resume improves, but the student does not learn to write one.'},
+ {t:'Students on a service trip design their own reflection questions and lead the evening debrief.',a:1,w:'Students take ownership of the learning process.'},
+ {t:'An orientation leader answers every question before students have a chance to look it up.',a:0,w:'Sometimes kind, but it can teach dependence instead of resourcefulness.'}
+],['Staff do the work for students','Students direct their own learning'],'whoScore');
+
+const sdl=makeOrder('sdl',['Identify what I need to learn','Set learning goals','Find people and materials to learn from','Choose and use learning strategies','Evaluate my progress and what I learned'],'sdlCheck','sdlFb','sdlLive');
+$('sdlReset').onclick=()=>sdl.reset();
+
+const PC=['Item 1: who you interviewed, the campus, their title, how you connected, and that they met the selection rules','Item 2: what the interview showed about connections between the curriculum and the co-curriculum','Item 3: the roles of faculty and of student affairs in student development','Item 4: how to collaborate better with faculty, and your plan to apply it','Four or more sources from the literature, cited in APA 7 style','If presenting with a partner: each of us speaks to items 2, 3, and 4'];
+$('pc').innerHTML=PC.map((p,k)=>`<li><label><input type="checkbox" id="pc${k}"> <span>${p}</span></label></li>`).join('');
+function mode(){return document.querySelector('input[name=mode]:checked').value;}
+function slideCheck(){const lim=mode()==='team'?12:6,n=parseInt($('slides').value,10);const m=$('slideMsg');
+ if(isNaN(n)){m.textContent='';m.className='flag';return;}
+ m.className='flag '+(n<=lim?'good':'bad');m.textContent=n<=lim?`✓ ${n} slides is within the limit of ${lim}.`:`✗ ${n} slides is over the limit of ${lim}. Trim ${n-lim}.`;}
+$('slides').oninput=slideCheck;
+let total=600,left=600,timer=null;
+function show(){const m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$('clock').textContent=(left<0?'-':'')+m+':'+String(s).padStart(2,'0');$('clock').style.color=left<0?'var(--bad)':left<=120?'var(--mid)':'var(--ink)';}
+function tick(){left--;show();if(left===120)$('clockLive').textContent='Two minutes left.';if(left===0)$('clockLive').textContent='Time is up.';if(left===-60)$('clockLive').textContent='One minute over time.';}
+$('tStart').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('tStart').textContent='Resume timer';$('clockLive').textContent='Timer paused.';}
+ else{timer=setInterval(tick,1000);$('tStart').textContent='Pause timer';$('clockLive').textContent=`Timer started with ${Math.ceil(left/60)} minutes.`;}};
+function resetT(){clearInterval(timer);timer=null;total=mode()==='team'?1200:600;left=total;show();$('tStart').textContent='Start timer';$('clockLive').textContent='Timer reset.';}
+$('tReset').onclick=resetT;document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{resetT();slideCheck();});
+show();
+$('cp').onclick=()=>copyText('CCSD 571 Week 7 reflection\n\n'+$('ref').value,'cpStatus');
+
+</script>
+</body>
+</html>

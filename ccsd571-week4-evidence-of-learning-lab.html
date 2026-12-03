@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence of Learning Lab | CCSD 571</title>
+<meta name="description" content="Week 4 practice with direct and indirect evidence and the assessment cycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 571, Week 4</p>
+    <h1>Evidence of learning lab</h1>
+    <p class="lede">If we claim that students learn through our programs, how do we know? Practice telling direct from indirect evidence, replace a satisfaction survey with a real measure, and walk the assessment cycle.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 240" role="img" aria-labelledby="artT">
+<title id="artT">A magnifying glass over a student's work sample with a rubric checklist beside it, and a crossed-out survey bubble reading strongly agree.</title>
+<rect x="40" y="40" width="150" height="180" rx="8" fill="#fff" stroke="#7C2429" stroke-width="2"/>
+<rect x="58" y="62" width="110" height="8" rx="4" fill="#7C2429"/><rect x="58" y="80" width="90" height="6" rx="3" fill="#5F5650"/><rect x="58" y="94" width="100" height="6" rx="3" fill="#5F5650"/><rect x="58" y="108" width="70" height="6" rx="3" fill="#5F5650"/>
+<g fill="#A8353A"><rect x="58" y="140" width="14" height="14" rx="3"/><rect x="58" y="164" width="14" height="14" rx="3"/><rect x="58" y="188" width="14" height="14" rx="3"/></g>
+<g fill="#5F5650"><rect x="80" y="144" width="80" height="6" rx="3"/><rect x="80" y="168" width="66" height="6" rx="3"/><rect x="80" y="192" width="74" height="6" rx="3"/></g>
+<circle cx="150" cy="100" r="40" fill="none" stroke="#2A2422" stroke-width="8"/><path d="M178 128 l40 40" stroke="#2A2422" stroke-width="12" stroke-linecap="round"/>
+<rect x="230" y="40" width="112" height="44" rx="22" fill="#F5F2EF" stroke="#5F5650" stroke-width="2"/>
+<text x="286" y="67" font-family="Arial,sans-serif" font-size="13" fill="#2A2422" text-anchor="middle">Strongly agree</text>
+<path d="M236 46 l100 32" stroke="#A8353A" stroke-width="4"/>
+</svg></div>
+</header>
+
+<section aria-labelledby="diH">
+  <h2 id="diH">Direct or indirect evidence?</h2>
+  <p><strong>Direct evidence</strong> shows what students know or can do (their work, performance, or demonstrated skill).
+  <strong>Indirect evidence</strong> shows what students or others say or feel about learning, or counts participation. Sort each example.</p>
+  <ol class="sorter" id="di"></ol>
+  <p class="score" id="diScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="beyondH">
+  <h2 id="beyondH">Beyond "strongly agree"</h2>
+  <p>Tucker (2014) challenges our reliance on satisfaction surveys. For each outcome, choose the best direct measure of learning.</p>
+  <div id="beyond"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="cycleH">
+  <h2 id="cycleH">Put the assessment cycle in order</h2>
+  <p>Bresciani (2011) describes assessment as a cycle that starts with your own questions about your work. Use the arrow buttons to put the steps in order, then check.</p>
+  <ol class="order" id="cyc"></ol>
+  <p class="sr" aria-live="polite" id="cycLive"></p>
+  <div class="row"><button type="button" class="btn" id="cycCheck">Check my order</button><button type="button" class="btn ghost" id="cycReset">Shuffle again</button></div>
+  <div id="cycFb" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="guestH">
+  <h2 id="guestH">Your question for our guest</h2>
+  <label for="gq">Write one question about assessment in practice. <span class="hint">Strong questions connect a reading to a real situation.</span></label>
+  <textarea id="gq" placeholder="For example: Blimling says assessment in student affairs is hard because... How has your office handled that?"></textarea>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="cp">Copy my question</button></div>
+  <p id="cpStatus" class="hint" aria-live="polite"></p>
+</section>
+
+<footer>Azusa Pacific University, CCSD 571: Student Learning in the Co-Curriculum. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+makeSorter('di',[
+ {t:'RAs are scored with a checklist while they handle a role-played roommate conflict.',a:0,w:'Observing a performance against criteria is direct evidence.'},
+ {t:'A survey asks leadership retreat participants how much they think they learned.',a:1,w:'Self-reported learning is indirect.'},
+ {t:'Orientation leaders count how many students attended each session.',a:1,w:'Attendance shows participation, not learning.'},
+ {t:'Service-learning reflections are scored with a rubric for analysis of community needs.',a:0,w:'Student work scored with a rubric is direct evidence.'},
+ {t:'Students complete a short quiz on campus resources at the end of orientation.',a:0,w:'A quiz shows what students know: direct.'},
+ {t:'A focus group of student employees describes what they gained from their jobs.',a:1,w:'Valuable, but it captures perceptions: indirect.'},
+ {t:'Student organization treasurers prepare a budget that staff review against the funding guidelines.',a:0,w:'A work product reviewed against standards is direct evidence.'},
+ {t:'Graduation and retention rates for students in a mentoring program.',a:1,w:'Outcomes like retention are important but do not show what students learned. Indirect.'}
+],['Direct','Indirect'],'diScore');
+
+const BEY=[
+ {o:'After the financial literacy workshop, students will be able to create a monthly budget that covers their fixed expenses.',c:[
+  ['Ask students to rate how confident they feel about budgeting.',1,'Confidence is indirect. It may rise without any change in skill.'],
+  ['Have students build a budget for a sample scenario and score it with a short checklist.',2,'Students show the skill named in the outcome. Direct and aligned.'],
+  ['Count how many students attended.',0,'Attendance tells you nothing about budgeting skill.']]},
+ {o:'After RA training, resident assistants will be able to apply the crisis response protocol in a simulated situation.',c:[
+  ['Use a "Behind Closed Doors" simulation scored with a protocol checklist.',2,'Performance in a realistic simulation is direct evidence of applying the protocol.'],
+  ['Ask RAs whether training was a good use of their time.',0,'This measures satisfaction, not application.'],
+  ['Ask RAs to list the steps of the protocol on a quiz.',1,'Direct, but it measures Remember, not Apply. Align the measure to the level of the outcome.']]},
+ {o:'By the end of the intercultural dialogue series, participants will be able to compare two perspectives on a campus issue.',c:[
+  ['A post-series survey: "I learned a lot about other cultures."',0,'The "strongly agree" problem Tucker describes.'],
+  ['Attendance across all four sessions.',0,'Participation, not learning.'],
+  ['A short written comparison at the final session, scored with a rubric.',2,'Students produce the comparison the outcome names. Direct.']]}
+];
+$('beyond').innerHTML=BEY.map((b,i)=>`<fieldset class="panel" style="margin:12px 0"><legend style="font-weight:700;color:var(--deep);padding:0 4px">Outcome ${i+1}</legend><p class="out" style="margin-top:0">${esc(b.o)}</p>
+ ${b.c.map((c,k)=>`<button type="button" class="choice" aria-pressed="false" data-i="${i}" data-k="${k}">${esc(c[0])}</button>`).join('')}<div class="fbl" aria-live="polite"></div></fieldset>`).join('');
+document.querySelectorAll('#beyond .choice').forEach(btn=>btn.onclick=()=>{const c=BEY[+btn.dataset.i].c[+btn.dataset.k];const fs=btn.closest('fieldset');
+ fs.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+ fs.querySelector('.fbl').innerHTML=`<div class="fb ${c[1]===2?'good':c[1]===1?'mid':'bad'}"><strong>${c[1]===2?'Strong measure':c[1]===1?'Partly there':'Not a measure of learning'}</strong>${c[2]}</div>`;});
+
+const cyc=makeOrder('cyc',['Ask a question you care about: is what we do producing what we hope for?','Write the learning outcomes you expect','Plan the learning experiences that should produce them','Choose methods and gather evidence of learning','Analyze and interpret what the evidence shows','Use the results to improve the program, and share what you learned'],'cycCheck','cycFb','cycLive');
+$('cycReset').onclick=()=>cyc.reset();
+$('cp').onclick=()=>copyText($('gq').value,'cpStatus');
+
+</script>
+</body>
+</html>

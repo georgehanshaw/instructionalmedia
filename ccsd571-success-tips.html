@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Succeed in CCSD 571 | CCSD 571</title>
+<meta name="description" content="Interactive success tips and planning tools for CCSD 571.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 571, Start Here</p>
+    <h1>How to succeed in CCSD 571</h1>
+    <p class="lede">This course rewards steady weekly habits and early starts on three term-long projects. Use these tools to plan your term, avoid the most common mistakes, and check where you stand.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 240" role="img" aria-labelledby="artT">
+<title id="artT">A path of eight stepping stones rising from left to right toward a flag, with an open notebook beside the first stone.</title>
+<rect x="0" y="206" width="360" height="6" rx="3" fill="#E3DDD7"/>
+<g fill="#7C2429"><rect x="20" y="186" width="34" height="14" rx="6"/><rect x="58" y="170" width="34" height="14" rx="6"/><rect x="96" y="154" width="34" height="14" rx="6"/><rect x="134" y="138" width="34" height="14" rx="6"/></g>
+<g fill="#A8353A"><rect x="172" y="122" width="34" height="14" rx="6"/><rect x="210" y="106" width="34" height="14" rx="6"/><rect x="248" y="90" width="34" height="14" rx="6"/><rect x="286" y="74" width="34" height="14" rx="6"/></g>
+<rect x="300" y="18" width="4" height="58" fill="#2A2422"/><path d="M304 20 h40 l-10 12 l10 12 h-40z" fill="#A8353A"/>
+<g transform="translate(18 120)"><path d="M0 8 q24-10 46 0 v46 q-22-10-46 0z" fill="#F5F2EF" stroke="#7C2429" stroke-width="2"/><path d="M46 8 q22-10 46 0 v46 q-24-10-46 0z" fill="#fff" stroke="#7C2429" stroke-width="2"/>
+<rect x="8" y="20" width="30" height="4" rx="2" fill="#A8353A"/><rect x="8" y="30" width="24" height="4" rx="2" fill="#5F5650"/><rect x="54" y="20" width="30" height="4" rx="2" fill="#5F5650"/><rect x="54" y="30" width="20" height="4" rx="2" fill="#A8353A"/></g>
+</svg></div>
+</header>
+
+<section aria-labelledby="rhythmH">
+  <h2 id="rhythmH">Every week runs on the same rhythm</h2>
+  <div class="cards">
+    <div class="card"><h3>Before Tuesday</h3><p style="margin:0">Read everything assigned and write real notes in your journal: questions, connections, and disagreements. In Weeks 3 and 4, post your discussion answers before 4:45 PM.</p></div>
+    <div class="card"><h3>Tuesday, 4:45 to 9:45 PM</h3><p style="margin:0">Bring your journal. Many classes start with the items you marked as impactful. Arrive on time, return from breaks on time, and use devices only for class.</p></div>
+    <div class="card"><h3>After class</h3><p style="margin:0">Move your projects forward: schedule a program visit, reach out to a faculty member, or start your highlight slides.</p></div>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="trackH">
+  <h2 id="trackH">Am I on track?</h2>
+  <p>Choose the week you are in to see what should already be done and what to do next.</p>
+  <label for="wkSel">I am in</label>
+  <select id="wkSel" style="max-width:240px"></select>
+  <div id="trackOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="facH">
+  <h2 id="facH">Check your faculty member</h2>
+  <p>The faculty interview depends on choosing the right person. Answer each question about the person you have in mind.</p>
+  <div class="panel" id="facForm"></div>
+  <div id="facOut" aria-live="polite"></div>
+  <h3>Quick practice: eligible or not?</h3>
+  <ol class="sorter" id="facSort"></ol>
+  <p class="score" id="facScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="noteH">
+  <h2 id="noteH">Notes, not just highlights</h2>
+  <p>Your Reading Notes Journal needs notes you could use to lead a small group discussion. Sort each journal entry below.</p>
+  <ol class="sorter" id="noteSort"></ol>
+  <p class="score" id="noteScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="aiH">
+  <h2 id="aiH">A.I. in this course</h2>
+  <p>The course policy: no A.I. tools on assignments unless your instructor approves it in advance, full disclosure when it is approved, and no A.I. at all on the final exam. Decide how the policy applies to each situation.</p>
+  <ol class="sorter" id="aiSort"></ol>
+  <p class="score" id="aiScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="calcH">
+  <h2 id="calcH">What-if grade calculator</h2>
+  <p>Enter scores you have earned or expect to earn. The calculator shows your total and percentage out of 200. Nothing is saved.</p>
+  <div class="grid2" id="calc"></div>
+  <div class="out" id="calcOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="habitH">
+  <h2 id="habitH">Five habits that make the difference</h2>
+  <details><summary>Start your projects early</summary><p>The window to attend Program 1 is short (after the Week 3 class until Week 5). Look for events at nearby campuses in Week 1 and plan around spring break.</p></details>
+  <details><summary>Go with a classmate</summary><p>Attending programs in pairs or threes helps you see the event from different perspectives. Each person still submits their own tool and summary.</p></details>
+  <details><summary>Write in your journal every week</summary><p>Mark at least one discussion item per reading. You will use those items in class, in your program summaries, and on the open-note final exam.</p></details>
+  <details><summary>Cite the readings everywhere</summary><p>Program summaries need at least two readings, the faculty presentation needs four or more sources, and the final exam asks for citations throughout.</p></details>
+  <details><summary>Talk to your instructor early</summary><p>If you will miss class, are unsure about a program or faculty member, or want to use A.I. on an assignment, ask before it becomes a problem.</p></details>
+</section>
+
+<footer>Azusa Pacific University, CCSD 571: Student Learning in the Co-Curriculum. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+const TRACK=[
+ {done:[],next:['Read all project instructions.','Start your journal notebook.','Look for co-curricular events at nearby campuses for Weeks 3 to 6.']},
+ {done:['Read the project instructions.','Set up your journal.'],next:['Read Learning Reconsidered 2 (Ch. 1 to 5) and Soria et al. (2019) with notes.','Start contacting possible faculty members.','Draft your Week 3 discussion answers.']},
+ {done:['Journal notes on the Week 2 readings.','Contacted at least one faculty member.'],next:['Post the Week 3 Discussion before class.','After class, attend your first program and complete the observation tool.']},
+ {done:['Week 3 Discussion posted.','First program attended or scheduled.'],next:['Post the Week 4 Discussion and submit the Faculty Member Confirmation before class.','Bring one question for our guest speaker.']},
+ {done:['Faculty member confirmed.','Program 1 attended.'],next:['Submit Program 1 and Reading Notes Journal: Part 1 before class.','Hold your faculty interview this week or next.']},
+ {done:['Program 1 and Journal Part 1 submitted.','Interview scheduled or done.'],next:['Submit Program 2 before class.','Start building your highlight slides.']},
+ {done:['Program 2 submitted.','Interview complete.'],next:['Submit Journal Part 2 (with the two SDL articles) and your slides before class.','Read the Final Exam Practice Case.']},
+ {done:['Presented your faculty interview.','Practiced the case in class.'],next:['Bring your journal, notes, and readings to the final exam.','Submit your engagement self-evaluation by 11:59 PM.']}
+];
+TRACK.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Week '+(i+1);$('wkSel').appendChild(o);});
+function track(){const i=+$('wkSel').value,t=TRACK[i];
+ $('trackOut').innerHTML=`<div class="panel"><h3>Week ${i+1}</h3>${t.done.length?`<p><strong>Should be done by now:</strong></p><ul>${t.done.map(d=>`<li>${d}</li>`).join('')}</ul>`:'<p>You are just getting started.</p>'}<p><strong>Do next:</strong></p><ul style="margin-bottom:0">${t.next.map(d=>`<li>${d}</li>`).join('')}</ul></div>`;}
+$('wkSel').onchange=track;track();
+
+const FQ=[
+ ['ft','Is this person a full-time faculty member (not adjunct)?',true,'The person must be full-time, not adjunct. This is very important.'],
+ ['ug','Do they teach at least some undergraduate courses?',true,'They must teach at least some undergraduate courses.'],
+ ['apu','Do they work at APU?',false,'APU faculty members are not eligible.'],
+ ['sa','Are they a student affairs faculty member?',false,'Student affairs faculty members are not eligible.'],
+ ['cc','Are they a community college counselor?',false,'Community college counselors are not eligible, even though they are faculty. A faculty member in an academic discipline at a community college is fine.'],
+ ['know','Did you already know this person?',false,'Choose someone you did not already know.'],
+ ['div','Does their campus have a full Student Affairs or Student Services division?',true,'Choose a campus with a full division of Student Affairs (most four-year, not-for-profit institutions) or Student Services (community colleges).'],
+ ['mode','Will the interview be face to face or by video (not email)?',true,'Email exchanges in place of an interview are not acceptable.']
+];
+$('facForm').innerHTML=FQ.map(q=>`<fieldset style="border:0;padding:0;margin:0 0 10px"><legend style="font-weight:600">${q[1]}</legend><div class="row">
+ <label style="font-weight:400;margin:0"><input type="radio" name="${q[0]}" value="1"> Yes</label><label style="font-weight:400;margin:0"><input type="radio" name="${q[0]}" value="0"> No</label></div></fieldset>`).join('')+
+ '<div class="row"><button type="button" class="btn" id="facCheck">Check this faculty member</button></div>';
+$('facCheck').onclick=()=>{const miss=[],bad=[];FQ.forEach(q=>{const r=document.querySelector(`input[name=${q[0]}]:checked`);if(!r)miss.push(q[1]);else if((r.value==='1')!==q[2])bad.push(q[3]);});
+ if(miss.length){$('facOut').innerHTML=`<div class="fb mid"><strong>Answer every question first.</strong>${miss.length} question${miss.length>1?'s are':' is'} still blank.</div>`;return;}
+ $('facOut').innerHTML=bad.length?`<div class="fb bad"><strong>This person does not meet the selection rules.</strong><ul style="margin:6px 0 0">${bad.map(b=>`<li>${b}</li>`).join('')}</ul></div>`
+  :`<div class="fb good"><strong>This person looks eligible.</strong>Submit the Faculty Member Confirmation in Week 4 so your instructor can approve the choice before you interview.</div>`;};
+
+makeSorter('facSort',[
+ {t:'A full-time history professor at a nearby state university whom you have never met.',a:0,w:'Full-time, teaches undergraduates, not at APU, not student affairs, and new to you.'},
+ {t:'An adjunct who teaches two sections of English composition at a community college.',a:1,w:'Adjuncts are not eligible. The person must be full-time.'},
+ {t:'Your former undergraduate advisor, now a full-time biology professor at another university.',a:1,w:'You already know this person. Choose someone new to you.'},
+ {t:'A full-time counselor at a community college who holds faculty rank.',a:1,w:'Community college counselors are excluded, even though they are faculty.'},
+ {t:'A full-time math professor at a community college, interviewed over video.',a:0,w:'Academic discipline faculty at community colleges are fine, and video interviews are permitted.'},
+ {t:'A full-time APU psychology professor.',a:1,w:'APU faculty members are not eligible.'}
+],['Eligible','Not eligible'],'facScore');
+
+makeSorter('noteSort',[
+ {t:'Blimling (2013): Says assessment is hard because outcomes are diffuse. But is that an excuse? Our office could at least assess the RA training outcomes. DISCUSS: Who decides which outcomes are worth measuring?',a:0,w:'A question, a connection to practice, and a marked discussion item. This is exactly what the journal asks for.'},
+ {t:'Soria et al. (2019): The article is about cocurricular engagement and leadership and multicultural competence. It uses survey data.',a:1,w:'Accurate, but only summary. Add what you think, what surprised you, or what you would ask the group.'},
+ {t:'A PDF page with several sentences highlighted in yellow and no comments.',a:2,w:'Highlights alone do not count. Add notes in the margins: questions, reactions, or disagreements.'},
+ {t:'Kerr et al. (2017): I disagree that one-time events have little value. Our welcome night builds belonging, which matters for learning later. DISCUSS: Can a curricular approach include belonging as a goal?',a:0,w:'Reasoned disagreement plus a discussion question. Strong.'},
+ {t:'Learning Reconsidered 2, Ch. 3: Learning and development are intertwined (p. 11).',a:1,w:'A single summary point. Push further: what does this mean for a program you know?'},
+ {t:'Tucker (2014): Wow, so true!',a:1,w:'A reaction, but not one you could use to lead a discussion. Say what is true and why it matters.'}
+],['Discussion-ready note','Summary or reaction only','Highlights only'],'noteScore');
+
+makeSorter('aiSort',[
+ {t:'You use an A.I. chatbot to draft your Program 1 written summary without asking your instructor.',a:2,w:'Without advance permission, A.I. use on assignments is not allowed.'},
+ {t:'Your instructor approves using A.I. to check grammar on your journal, and you include an appendix with the tools, a short reflection, and the transcript.',a:1,w:'Approved in advance and fully disclosed: this follows the policy.'},
+ {t:'During the final exam you ask an A.I. tool to suggest learning outcomes for the case.',a:2,w:'No A.I. use of any kind is permitted on the final exam.'},
+ {t:'You search the APU Library database to find an article for your faculty interview slides.',a:0,w:'Library searching is ordinary research, not the use of an A.I. tool to complete the work.'},
+ {t:'Your instructor approved A.I. for brainstorming interview questions, but you do not mention it in your submission.',a:2,w:'Approved use still has to be disclosed with the appendix, reflection, and transcript.'}
+],['Fine, no A.I. involved','Allowed (approved and disclosed)','Not allowed'],'aiScore');
+
+const CALC=[['Program 1',20],['Program 2',20],['Journal Part 1',20],['Journal Part 2',20],['Faculty Interview and Slides',40],['Class Engagement',40],['Final Exam',40]];
+$('calc').innerHTML=CALC.map((c,i)=>`<div><label for="c${i}">${c[0]} <span class="hint">(out of ${c[1]})</span></label><input type="number" id="c${i}" min="0" max="${c[1]}" step="0.25" inputmode="decimal"></div>`).join('');
+function calc(){let earned=0,poss=0,warn='';CALC.forEach((c,i)=>{const el=$('c'+i);const v=el.value===''?null:parseFloat(el.value);if(v!==null&&!isNaN(v)){if(v<0||v>c[1]){warn=` Check ${c[0]}: scores must be between 0 and ${c[1]}.`;}earned+=Math.min(Math.max(v,0),c[1]);poss+=c[1];}});
+ $('calcOut').textContent=poss?`So far: ${earned} of ${poss} points entered (${(earned/poss*100).toFixed(1)}%). If every remaining item were perfect, you would finish with ${earned+200-poss} of 200 (${((earned+200-poss)/2).toFixed(1)}%).${warn}`:'Enter at least one score to see your totals.';}
+document.querySelectorAll('#calc input').forEach(i=>i.oninput=calc);calc();
+
+</script>
+</body>
+</html>

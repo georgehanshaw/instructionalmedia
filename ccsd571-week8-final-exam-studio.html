@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Exam Studio | CCSD 571</title>
+<meta name="description" content="Week 8 preparation for the CCSD 571 case study final exam.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 571, Week 8</p>
+    <h1>Final exam studio</h1>
+    <p class="lede">The final exam asks you to design co-curricular programming for one institution and one challenge, showing mastery of outcomes, assessment, and collaboration. Plan a practice response and check it against the rubric.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 230" role="img" aria-labelledby="artT">
+<title id="artT">An open notebook with six numbered sections beside a stack of readings and a pencil.</title>
+<path d="M30 40 q70 -16 140 0 v160 q-70 -16 -140 0z" fill="#F5F2EF" stroke="#7C2429" stroke-width="2"/>
+<path d="M170 40 q70 -16 140 0 v160 q-70 -16 -140 0z" fill="#fff" stroke="#7C2429" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+<circle cx="56" cy="70" r="11" fill="#A8353A"/><text x="56" y="75">1</text><circle cx="56" cy="112" r="11" fill="#A8353A"/><text x="56" y="117">2</text><circle cx="56" cy="154" r="11" fill="#A8353A"/><text x="56" y="159">3</text>
+<circle cx="196" cy="70" r="11" fill="#7C2429"/><text x="196" y="75">4</text><circle cx="196" cy="112" r="11" fill="#7C2429"/><text x="196" y="117">5</text><circle cx="196" cy="154" r="11" fill="#7C2429"/><text x="196" y="159">6</text></g>
+<g fill="#5F5650"><rect x="74" y="66" width="80" height="6" rx="3"/><rect x="74" y="108" width="70" height="6" rx="3"/><rect x="74" y="150" width="76" height="6" rx="3"/><rect x="214" y="66" width="76" height="6" rx="3"/><rect x="214" y="108" width="66" height="6" rx="3"/><rect x="214" y="150" width="80" height="6" rx="3"/></g>
+<rect x="316" y="150" width="36" height="8" rx="2" fill="#2A2422"/><rect x="316" y="162" width="36" height="8" rx="2" fill="#A8353A"/><rect x="316" y="174" width="36" height="8" rx="2" fill="#7C2429"/>
+<path d="M300 30 l40 -14 l4 10 l-40 14z" fill="#2A2422"/><path d="M300 30 l-8 8 l12 -2z" fill="#A8353A"/>
+</svg></div>
+</header>
+
+<div class="fb mid" role="note"><strong>Practice before the exam, not during it.</strong>The final exam is in class, open note and open article, completed alone, and with no A.I. Use this page to prepare, then close it before the exam begins.</div>
+
+<section aria-labelledby="caseH">
+  <h2 id="caseH">Plan a response to the practice case</h2>
+  <details open><summary>Mesa Ridge Community College (practice case)</summary>
+  <p>A public two-year college of about 9,000 students in a growing suburban region. About 60 percent are first-generation, and most work at least 20 hours a week. First-year fall-to-spring persistence has dropped for three years. Welcome Week is well attended, but first-year students say they still do not know where to go for help, and faculty report that students rarely use tutoring or office hours. The mission promises "pathways to purposeful careers and engaged citizenship." The Dean of Student Services has a small budget and asks you to design a co-curricular program for first-semester students.</p></details>
+  <p>Draft notes for each part. Word counts update as you type. Nothing is saved, so copy or download your plan when you finish.</p>
+  <div id="parts"></div>
+  <div class="row"><button type="button" class="btn small" id="cp">Copy my plan</button><button type="button" class="btn ghost small" id="dl">Download as text</button></div>
+  <p id="cpStatus" class="hint" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="rubH">
+  <h2 id="rubH">Score your plan against the rubric</h2>
+  <p>These are the six criteria and level descriptors from the Case Study Final Exam Rubric. Choose the level that honestly describes your plan.</p>
+  <div id="rub"></div>
+  <div class="out" id="rubOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="chkH">
+  <h2 id="chkH">Key topic check</h2>
+  <p>A quick review of the three key topics before the exam.</p>
+  <div id="quiz"></div>
+  <p class="score" id="quizScore" aria-live="polite"></p>
+</section>
+
+<footer>Azusa Pacific University, CCSD 571: Student Learning in the Co-Curriculum. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+const RUB=[["Context Analysis", 6.0, [["Exemplary", 6.0, "Insightful analysis that identifies the underlying problem and the learning students need."], ["Proficient", 5.25, "Accurate analysis of the context and challenge."], ["Developing", 4.5, "Mostly restates the case."], ["Beginning", 3.0, "Little or no analysis."]]], ["Learning Outcomes (Key Topic 1)", 8.0, [["Exemplary", 8.0, "Two or three clear, measurable outcomes at appropriate Bloom's levels, explicitly tied to the mission."], ["Proficient", 7.0, "Measurable outcomes with minor wording issues; mission link present."], ["Developing", 6.0, "Outcomes are vague or not measurable, or mission link is missing."], ["Beginning", 4.0, "No usable outcomes."]]], ["Program Design", 8.0, [["Exemplary", 8.0, "Intentional, sequenced design clearly grounded in theory and empirical research; aligned with the outcomes."], ["Proficient", 7.0, "Sound design with some grounding in theory or research."], ["Developing", 6.0, "Design is a list of events with little rationale or alignment."], ["Beginning", 4.0, "Design is missing or unrelated to the outcomes."]]], ["Assessment Plan (Key Topic 2)", 8.0, [["Exemplary", 8.0, "Assessment aligned to every outcome, with direct measures and a clear plan to use results for improvement."], ["Proficient", 7.0, "Assessment addresses most outcomes and includes a direct measure."], ["Developing", 6.0, "Relies on attendance or satisfaction only, or is loosely aligned."], ["Beginning", 4.0, "No assessment plan."]]], ["Collaboration Plan (Key Topic 3)", 6.0, [["Exemplary", 6.0, "Specific partners and a credible approach that reflects faculty culture and shows benefit to both sides."], ["Proficient", 5.25, "Appropriate partners with a reasonable approach."], ["Developing", 4.5, "Partners named without a clear approach."], ["Beginning", 3.0, "Collaboration not addressed."]]], ["Use of Course Literature", 4.0, [["Exemplary", 4.0, "Several readings cited accurately and used to justify decisions."], ["Proficient", 3.5, "Readings cited in most sections."], ["Developing", 3.0, "One or two citations, loosely applied."], ["Beginning", 2.0, "No citations."]]]];
+
+const PARTS=[
+ ['The context','What is really going on at Mesa Ridge, and what learning do first-semester students need? Consider who the students are and what the mission promises.'],
+ ['Learning outcomes (Key Topic 1)','Two or three measurable outcomes with Bloom\'s verbs, each connected to the mission.'],
+ ['Program design','The learning experiences, in what sequence, and why. Name the theory or research that supports your design.'],
+ ['Assessment plan (Key Topic 2)','How you will know whether students achieved each outcome. Include at least one direct measure, and how results will improve the program.'],
+ ['Collaboration plan (Key Topic 3)','Which faculty or academic affairs partners, how you would approach them, and what each side gains.'],
+ ['Citations','Which readings will you cite, and where? Author and year in the text is enough.']
+];
+$('parts').innerHTML=PARTS.map((p,i)=>`<div class="panel"><label for="pt${i}">${i+1}. ${p[0]}</label><p class="hint" id="pth${i}" style="margin:0 0 6px">${p[1]}</p><textarea id="pt${i}" aria-describedby="pth${i} ptc${i}"></textarea><p class="hint" id="ptc${i}" style="margin:4px 0 0">0 words</p></div>`).join('');
+PARTS.forEach((_,i)=>$('pt'+i).oninput=()=>{const n=$('pt'+i).value.trim().split(/\s+/).filter(Boolean).length;$('ptc'+i).textContent=n+' word'+(n===1?'':'s');});
+const txt=()=>'CCSD 571 Final Exam Practice Plan: Mesa Ridge Community College\n\n'+PARTS.map((p,i)=>`${i+1}. ${p[0]}\n${$('pt'+i).value.trim()||'(not yet written)'}\n`).join('\n');
+$('cp').onclick=()=>copyText(txt(),'cpStatus');$('dl').onclick=()=>downloadText(txt(),'CCSD571_Final_Exam_Practice_Plan.txt','cpStatus');
+
+$('rub').innerHTML=RUB.map((c,i)=>`<fieldset class="panel" style="margin:12px 0"><legend style="font-weight:700;color:var(--deep);padding:0 4px">${esc(c[0])} (${c[1]} points)</legend>
+ ${c[2].map((l,k)=>`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="rb${i}" value="${l[1]}" style="width:20px;height:20px;margin-top:3px;accent-color:var(--brick)"> <span><strong>${l[0]} (${l[1]}):</strong> ${esc(l[2])}</span></label>`).join('')}</fieldset>`).join('');
+function rubTotal(){let t=0,n=0,low=[];RUB.forEach((c,i)=>{const r=document.querySelector(`input[name=rb${i}]:checked`);if(r){t+=parseFloat(r.value);n++;if(parseFloat(r.value)<c[1])low.push(c[0]);}});
+ $('rubOut').textContent=n===0?'Choose a level for each criterion to see your estimated score.':`Estimated score: ${t} of 40 (${n} of ${RUB.length} criteria rated).`+(n===RUB.length&&low.length?` To strengthen your plan, start with: ${low.slice(0,2).join(' and ')}.`:n===RUB.length?' Every criterion is at the top level.':'');}
+document.querySelectorAll('#rub input').forEach(r=>r.onchange=rubTotal);rubTotal();
+
+const QZ=[
+ ['Which outcome is measurable?',['Students will understand the resources available to them.','Students will be able to identify two campus offices that offer tutoring and explain when to use each.','Students will learn about campus support.'],1,'It names an observable behavior and a degree. The others use verbs you cannot observe.'],
+ ['Which is the strongest direct measure for an outcome about using study strategies?',['A satisfaction survey after each session','Attendance across the series','Students apply a strategy to a practice problem, scored with a checklist'],2,'Students show the skill. Surveys and attendance are indirect.'],
+ ['What makes a faculty partnership more likely to last?',['A shared learning goal, a clear and modest ask, and results shared with faculty','A large request for faculty to co-teach every session','Promoting the program through faculty email lists'],0,'Shared goals, respect for faculty time, and shared evidence build trust.'],
+ ['In the curricular approach, where does planning start?',['With the events students asked for last year','With an institutional learning goal and the outcomes that serve it','With the budget available'],1,'Outcomes anchored in an institutional learning goal come first; strategies follow.'],
+ ['On the final exam, how should you cite the readings?',['A full APA reference list at the end','No citations are needed on an open-note exam','Author and year in the text, throughout your response'],2,'The exam asks for in-text citations throughout; no reference list is needed.']
+];
+let qa=0,qc=0;
+$('quiz').innerHTML=QZ.map((q,i)=>`<fieldset class="panel" style="margin:12px 0"><legend style="font-weight:700;color:var(--deep);padding:0 4px">${i+1}. ${esc(q[0])}</legend>${q[1].map((o,k)=>`<button type="button" class="choice" aria-pressed="false" data-q="${i}" data-k="${k}">${esc(o)}</button>`).join('')}<div class="fbl" aria-live="polite"></div></fieldset>`).join('');
+document.querySelectorAll('#quiz .choice').forEach(b=>b.onclick=()=>{const fs=b.closest('fieldset');if(fs.dataset.done)return;fs.dataset.done=1;const q=QZ[+b.dataset.q],k=+b.dataset.k,ok=k===q[2];qa++;if(ok)qc++;
+ fs.querySelectorAll('.choice').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===b);});
+ fs.querySelector('.fbl').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?'Correct.':'Not quite.'}</strong>${ok?'':'The best answer: '+esc(q[1][q[2]])+'. '}${q[3]}</div>`;
+ if(qa===QZ.length)$('quizScore').textContent=`You answered ${qc} of ${QZ.length} correctly.`;});
+
+</script>
+</body>
+</html>
