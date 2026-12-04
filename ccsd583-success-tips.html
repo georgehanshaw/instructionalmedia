@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Succeed in CCSD 583 | CCSD 583</title>
+<meta name="description" content="Interactive success tips and planning tools for CCSD 583.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+.said{background:#fff;border-radius:12px 12px 12px 2px;padding:12px 16px;margin:10px 0 12px;border:1px solid var(--line)}
+.said .who{font-weight:700;color:var(--deep);font-size:.92rem}
+.said p{margin:2px 0 0;font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.care{background:#fff;border:1px solid var(--line);border-left:6px solid var(--deep);border-radius:10px;padding:12px 16px;margin:6px 0 10px}
+.care p{margin:0;max-width:none}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 583, Start Here</p>
+    <h1>How to succeed in CCSD 583</h1>
+    <p class="lede">This course meets only six times and runs several projects at once. Use these tools to plan your term, check your workshop plan, and see how the course policies work.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 240" role="img" aria-labelledby="artT">
+<title id="artT">A calendar with six class days marked and two weeks shaded as weeks off, beside a steaming mug.</title>
+<rect x="20" y="30" width="230" height="190" rx="12" fill="#fff" stroke="#7C2429" stroke-width="3"/>
+<rect x="20" y="30" width="230" height="36" rx="12" fill="#7C2429"/>
+<g fill="#A8353A"><circle cx="58" cy="100" r="14"/><circle cx="135" cy="100" r="14"/><circle cx="212" cy="100" r="14"/><circle cx="135" cy="150" r="14"/><circle cx="58" cy="200" r="14"/><circle cx="212" cy="200" r="14"/></g>
+<g fill="#E3DDD7"><rect x="40" y="136" width="36" height="28" rx="6"/><rect x="194" y="136" width="36" height="28" rx="6"/></g>
+<rect x="276" y="140" width="56" height="64" rx="10" fill="#2A2422"/><path d="M332 156 q20 0 20 16 q0 16 -20 16" fill="none" stroke="#2A2422" stroke-width="6"/>
+<path d="M292 128 q-8 -12 0 -24 M308 128 q-8 -12 0 -24" fill="none" stroke="#5F5650" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+</header>
+
+<section aria-labelledby="rhythmH">
+  <h2 id="rhythmH">Six meetings, so every one counts</h2>
+  <div class="cards">
+    <div class="card"><h3>Before Wednesday</h3><p style="margin:0">Read everything assigned and add it to your reading evidence: a summary and questions, or annotations with real notes.</p></div>
+    <div class="card"><h3>In class</h3><p style="margin:0">Arrive on time for the relaxing activity, contribute to discussion, and handle sensitive topics with care. What is shared in class stays in class.</p></div>
+    <div class="card"><h3>Weeks off (4 and 6)</h3><p style="margin:0">No class, but not time off from the projects. Draft your paper, schedule your workshop, and write your faith reflection.</p></div>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="trackH">
+  <h2 id="trackH">Am I on track?</h2>
+  <p>Choose the week you are in to see what should already be done and what to do next.</p>
+  <label for="wkSel">I am in</label>
+  <select id="wkSel" style="max-width:240px"></select>
+  <div id="trackOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="wsH">
+  <h2 id="wsH">Check your workshop plan</h2>
+  <p>Scheduling is the hardest part of the Professional Workshop. Answer each question about your group's plan.</p>
+  <div class="panel" id="wsForm"></div>
+  <div id="wsOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="noteH">
+  <h2 id="noteH">Strong reading evidence</h2>
+  <p>Your Evidence of Class Reading and Preparation should show that you read carefully. Sort each example.</p>
+  <ol class="sorter" id="noteSort"></ol>
+  <p class="score" id="noteScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="polH">
+  <h2 id="polH">Late work and A.I.: how the policies apply</h2>
+  <p>In this course, A.I. tools are allowed with disclosure. Late work needs a conversation before the due date. Decide how the policies apply to each situation.</p>
+  <ol class="sorter" id="polSort"></ol>
+  <p class="score" id="polScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="calcH">
+  <h2 id="calcH">What-if grade calculator</h2>
+  <p>Enter scores you have earned or expect to earn. The calculator shows your total out of 100. Nothing is saved.</p>
+  <div class="grid2" id="calc"></div>
+  <div class="out" id="calcOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="habitH">
+  <h2 id="habitH">Five habits that make the difference</h2>
+  <details><summary>Book your workshop site in Week 1</summary><p>Contact campuses right away. Professional calendars fill quickly, and your confirmation is due in Week 3.</p></details>
+  <details><summary>Let the bibliography do the heavy lifting</summary><p>Twelve well-annotated, current sources in Week 3 become the backbone of your Counseling Paper in Week 5.</p></details>
+  <details><summary>Read with a pen</summary><p>Write a summary and a question for every reading as you go. Your reading evidence is then already done in Week 8.</p></details>
+  <details><summary>Plan around the weeks off</summary><p>Weeks 4 and 6 are the best writing weeks of the term. Put paper and reflection time on your calendar now.</p></details>
+  <details><summary>Take care of yourself</summary><p>The topics are heavy. Rest, talk with people you trust, and use the University Counseling Center ((626) 815-2109) if you need it. In a crisis, call or text 988.</p></details>
+</section>
+
+<footer>Azusa Pacific University, CCSD 583: Counseling Issues and Practices. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Branching conversation: uses #stepCount #progFill #say #opts #feedback #next #summary */
+function makeBranch(STEPS, ORDERS, who, finish){
+  let i=0,score=0;
+  function render(){const s=STEPS[i];$('stepCount').textContent=`Moment ${i+1} of ${STEPS.length}`;$('progFill').style.width=(i/STEPS.length*100)+'%';
+    $('say').textContent=s.say;$('feedback').innerHTML='';$('next').hidden=true;const box=$('opts');box.innerHTML='';
+    (ORDERS[i]||[0,1,2]).map(k=>s.opts[k]).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.t;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(o,b);box.appendChild(b);});}
+  function choose(o,btn){document.querySelectorAll('#opts .choice').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b===btn);});
+    $('feedback').innerHTML=`<div class="fb ${o.s===2?'good':o.s===1?'mid':'bad'}"><strong>${o.s===2?'Strong choice':o.s===1?'Partly there':'Try a different approach'}</strong>${o.f}</div>`;
+    score+=o.s;$('next').hidden=false;$('next').textContent=i===STEPS.length-1?'See how it went':'Continue';$('next').focus();}
+  $('next').onclick=()=>{i++;if(i<STEPS.length){render();$('say').focus();}else{$('progFill').style.width='100%';
+    $('summary').innerHTML=`<div class="panel" tabindex="-1" id="sumP"><h3>How it went</h3>${finish(score,STEPS.length*2)}<button type="button" class="btn ghost" id="again">Try the conversation again</button></div>`;
+    $('again').onclick=()=>{i=0;score=0;$('summary').innerHTML='';render();$('say').focus();};$('sumP').focus();}};
+  render();
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+const TRACK=[
+ {done:[],next:['Read the six Week 1 readings and start your reading evidence.','Join a workshop group and start contacting campuses.','Sign up for a relaxing activity.','Choose a possible paper topic.']},
+ {done:['Workshop group formed.','Relaxing activity sign-up done.'],next:['Submit your paper topic approval before class.','Keep contacting workshop sites.','Start your annotated bibliography search.']},
+ {done:['Paper topic approved.','Bibliography sources found.'],next:['Submit the workshop confirmation before class.','Finish the annotated bibliography (due Sunday night).']},
+ {done:['Annotated bibliography submitted.','Workshop site confirmed.'],next:['Draft your Counseling Paper (due Thursday of Week 5).','Write your workshop outcomes and evaluation form.']},
+ {done:['Paper drafted.'],next:['Share your bibliography learning in class.','Submit your Counseling Paper by Thursday, 11:59 PM.']},
+ {done:['Counseling Paper submitted.'],next:['Watch one video and write the Christian Faith and Mental Health reflection.','Connect with your workshop group.','Rest.']},
+ {done:['Faith reflection drafted.','Workshop presented or scheduled.'],next:['Submit the Christian Faith and Mental Health Assignment before class.','Gather your recording, slides, handout, and evaluation results.']},
+ {done:['Workshop presented.'],next:['Submit the workshop materials, your reading evidence, and your engagement self-evaluation.']}
+];
+TRACK.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Week '+(i+1)+(i===3||i===5?' (no class)':'');$('wkSel').appendChild(o);});
+function track(){const i=+$('wkSel').value,t=TRACK[i];
+ $('trackOut').innerHTML=`<div class="panel"><h3>Week ${i+1}</h3>${t.done.length?`<p><strong>Should be done by now:</strong></p><ul>${t.done.map(d=>`<li>${d}</li>`).join('')}</ul>`:'<p>You are just getting started.</p>'}<p><strong>Do next:</strong></p><ul style="margin-bottom:0">${t.next.map(d=>`<li>${d}</li>`).join('')}</ul></div>`;}
+$('wkSel').onchange=track;track();
+
+const WQ=[
+ ['aud','Is the audience student affairs or higher education professionals?',true,'The audience must be professionals, not students.'],
+ ['cohort','Is the audience made up of CCSD classmates or your cohort?',false,'Do not present to other CCSD students.'],
+ ['live','Will it be live (in person, or live online) so participants can interact and ask questions?',true,'It must be live so the interactive exercise and Q and A can happen. In person is strongly encouraged.'],
+ ['outside','Is it outside our class time?',true,'The workshop must be presented outside class time.'],
+ ['len','Is it planned for about 45 minutes, with 25 to 30 minutes of presentation and a 10 to 15 minute interactive exercise?',true,'Plan 25 to 30 minutes of presentation, a 10 to 15 minute exercise, and time for questions and the evaluation.'],
+ ['lo','Have you written 2 or 3 learning outcomes for participants?',true,'Write 2 or 3 outcomes; your evaluation form asks about them.'],
+ ['src','Do you have at least 8 current (2020 or later) sources beyond course materials?',true,'Use at least 8 current, high-quality sources; more for A-level work.'],
+ ['rec','Do you have permission to record from the host site?',true,'Get the host site\'s permission and participants\' consent, or record only presenters and slides.']
+];
+$('wsForm').innerHTML=WQ.map(q=>`<fieldset style="border:0;padding:0;margin:0 0 10px"><legend style="font-weight:600">${q[1]}</legend><div class="row">
+ <label style="font-weight:400;margin:0"><input type="radio" name="${q[0]}" value="1"> Yes</label><label style="font-weight:400;margin:0"><input type="radio" name="${q[0]}" value="0"> No</label></div></fieldset>`).join('')+
+ '<div class="row"><button type="button" class="btn" id="wsCheck">Check our plan</button></div>';
+$('wsCheck').onclick=()=>{const miss=[],bad=[];WQ.forEach(q=>{const r=document.querySelector(`input[name=${q[0]}]:checked`);if(!r)miss.push(q[1]);else if((r.value==='1')!==q[2])bad.push(q[3]);});
+ if(miss.length){$('wsOut').innerHTML=`<div class="fb mid"><strong>Answer every question first.</strong>${miss.length} question${miss.length>1?'s are':' is'} still blank.</div>`;return;}
+ $('wsOut').innerHTML=bad.length?`<div class="fb bad"><strong>Your plan needs work in ${bad.length} area${bad.length>1?'s':''}.</strong><ul style="margin:6px 0 0">${bad.map(b=>`<li>${b}</li>`).join('')}</ul></div>`
+  :`<div class="fb good"><strong>Your plan meets the requirements.</strong>Submit your Group, Topic, and Site Confirmation in Week 3, and use the Workshop Participant Evaluation Form template.</div>`;};
+
+makeSorter('noteSort',[
+ {t:'Czyz et al. (2013): Many students at elevated risk did not think they needed help. I wonder how outreach could reach students who minimize their distress. Question: how would I approach a resident like this?',a:0,w:'A summary in your own words, a reaction, and a question tied to practice.'},
+ {t:'A PDF of Lewis et al. (2019) with several paragraphs highlighted and no notes.',a:2,w:'Highlights alone are not enough. Add notes in the margins: what stood out, what you question, how you would use it.'},
+ {t:'Schulze and Kenny Ch. 7: anxiety and stress.',a:1,w:'A label, not evidence of reading. Add a summary and at least one question.'},
+ {t:'Woo et al. (2023): positive college experiences seemed to change how resilience related to anxiety for underrepresented students. So belonging programs might matter for mental health, not only retention. Question: how would we measure that?',a:0,w:'Careful summary plus a thoughtful question and connection.'},
+ {t:'Ryan et al. (2018): great article about athletes.',a:1,w:'A reaction without content. Say what the article argued and what you want to discuss.'}
+],['Strong evidence','Too thin','Highlights only'],'noteScore');
+
+makeSorter('polSort',[
+ {t:'You use an A.I. tool to help outline your Counseling Paper, say so in the paper, fact-check what it produced, and add the disclosure appendix.',a:0,w:'This is exactly how the A.I. policy works in this course.'},
+ {t:'You use an A.I. tool to write your annotations and do not mention it.',a:2,w:'A.I. use must be disclosed with the appendix (tools, reflection, and transcript), and annotations should be in your own words.'},
+ {t:'You realize two days before the deadline that you cannot finish the paper, and you email your instructor to talk about it.',a:0,w:'Talking with your instructor before the due date is what the policy asks.'},
+ {t:'You plan to turn in the annotated bibliography three weeks late without saying anything.',a:2,w:'Nothing is accepted more than two weeks late, and late work needs a conversation first.'},
+ {t:'You turn in two assignments late during the term.',a:1,w:'Allowed, but more than one late assignment limits your highest possible course grade, and an A requires every assignment complete.'}
+],['Fits the policy','Allowed, with a cost','Does not fit the policy'],'polScore');
+
+const CALC=[['Professional Workshop',25],['Counseling Paper',20],['Annotated Bibliography',10],['Christian Faith and Mental Health',15],['Evidence of Reading',15],['Class Engagement',10],['Relaxing Activity',5]];
+$('calc').innerHTML=CALC.map((c,i)=>`<div><label for="c${i}">${c[0]} <span class="hint">(out of ${c[1]})</span></label><input type="number" id="c${i}" min="0" max="${c[1]}" step="0.25" inputmode="decimal"></div>`).join('');
+function calc(){let earned=0,poss=0,warn='';CALC.forEach((c,i)=>{const el=$('c'+i);const v=el.value===''?null:parseFloat(el.value);if(v!==null&&!isNaN(v)){if(v<0||v>c[1]){warn=` Check ${c[0]}: scores must be between 0 and ${c[1]}.`;}earned+=Math.min(Math.max(v,0),c[1]);poss+=c[1];}});
+ $('calcOut').textContent=poss?`So far: ${earned} of ${poss} points entered (${(earned/poss*100).toFixed(1)}%). If every remaining item were perfect, you would finish with ${earned+100-poss} of 100.${warn}`:'Enter at least one score to see your totals.';}
+document.querySelectorAll('#calc input').forEach(i=>i.oninput=calc);calc();
+
+</script>
+</body>
+</html>

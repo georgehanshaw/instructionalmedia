@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to CCSD 583 | CCSD 583</title>
+<meta name="description" content="Interactive course introduction for CCSD 583 Counseling Issues and Practices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+.said{background:#fff;border-radius:12px 12px 12px 2px;padding:12px 16px;margin:10px 0 12px;border:1px solid var(--line)}
+.said .who{font-weight:700;color:var(--deep);font-size:.92rem}
+.said p{margin:2px 0 0;font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.care{background:#fff;border:1px solid var(--line);border-left:6px solid var(--deep);border-radius:10px;padding:12px 16px;margin:6px 0 10px}
+.care p{margin:0;max-width:none}
+
+.skills{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;counter-reset:sk}
+.skills li{counter-increment:sk;padding-top:16px}
+.skills li h3::before{content:"Skill " counter(sk) ": ";color:var(--brick)}
+.skills li p:last-child{margin:0}
+#tabs [role=tab]{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 18px;color:var(--deep);font-weight:600}
+#tabs [role=tab][aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#weekBtns button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--deep);font-weight:700}
+#weekBtns button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff}
+.cell-a,.cell-w,.cell-d,.cell-c{display:inline-block;border-radius:6px;padding:2px 8px;font-size:.85rem;font-weight:600;margin-right:6px}
+.cell-a{background:#F6E9EA;color:#7C2429;border:1px solid #7C2429}
+.cell-c{background:#fff;color:#2A2422;border:2px solid #2A2422}
+.cell-w{background:#F5F2EF;color:#2A2422;border:1px dashed #5F5650}
+.cell-d{background:#7C2429;color:#fff}
+#gantt td{text-align:center;font-size:.85rem;padding:6px 4px}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 583, Start Here</p>
+    <h1>Welcome to Counseling Issues and Practices</h1>
+    <p class="lede">This eight-week course prepares you to recognize critical mental health issues on campus, respond well, and refer students to the right help, with attention to culture and to a Christian perspective. Take a few minutes to see how the course fits together.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 250" role="img" aria-labelledby="artT">
+<title id="artT">Two open hands holding a heart, surrounded by three labels: Recognize, Respond, and Refer.</title>
+<path d="M60 170 q30 -10 60 10 q20 14 60 14 q40 0 60 -14 q30 -20 60 -10 v40 h-240z" fill="#7C2429"/>
+<path d="M180 150 c-30 -22 -52 -40 -52 -64 c0 -16 12 -28 28 -28 c10 0 18 6 24 14 c6 -8 14 -14 24 -14 c16 0 28 12 28 28 c0 24 -22 42 -52 64z" fill="#A8353A"/>
+<g font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+<rect x="14" y="40" width="96" height="30" rx="15" fill="#2A2422"/><text x="62" y="60" fill="#fff">Recognize</text>
+<rect x="250" y="40" width="96" height="30" rx="15" fill="#2A2422"/><text x="298" y="60" fill="#fff">Respond</text>
+<rect x="132" y="6" width="96" height="30" rx="15" fill="#5F5650"/><text x="180" y="26" fill="#fff">Refer</text></g>
+</svg></div>
+</header>
+<div class="care" role="note"><p><strong>Take care of yourself.</strong> This page touches on difficult topics. Step away whenever you need to.
+APU students can reach the University Counseling Center at (626) 815-2109 (24/7; follow the prompts for urgent care). In a crisis, call or text 988 at any time. In an emergency, call 911.</p></div>
+<section aria-labelledby="qH">
+  <h2 id="qH">One question runs through the whole course</h2>
+  <div class="panel"><p style="font-family:var(--serif);font-size:1.3rem;color:var(--deep);margin:0">When a student is struggling, how do we recognize it, respond well, and connect them to the right help?</p></div>
+  <p>Every student affairs role puts you in front of students who are struggling. Choose a theme to see where it shows up in the course.</p>
+  <div role="tablist" aria-label="Course themes" class="row" id="tabs"></div>
+  <div id="tabpanel" role="tabpanel" class="panel" tabindex="0"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="skillH">
+  <h2 id="skillH">Five skills you will take away</h2>
+  <p>Everything in the course builds toward these five professional skills. Each one connects to the course learning outcomes (CLOs).</p>
+  <ol class="skills"><li class="card"><h3>Recognize Critical Mental Health Issues</h3><p>Identify the signs and campus impact of anxiety, depression, eating disorders, substance misuse, self-injury, grief, and interpersonal violence.</p><p class="tag">CLO 2</p></li><li class="card"><h3>Respond and Refer with Confidence</h3><p>Use basic helping skills, follow campus protocols, and make warm referrals that connect students to counseling and crisis care.</p><p class="tag">CLO 1</p></li><li class="card"><h3>Support Students Through Specific Struggles</h3><p>Offer practical, caring support to students facing issues such as depression, eating disorders, substance misuse, sexual assault, and harassment.</p><p class="tag">CLO 3</p></li><li class="card"><h3>Practice Culturally Responsive Care</h3><p>Recognize how culture, identity, and circumstance shape students&#x27; comfort with counseling, and lower the barriers to seeking help.</p><p class="tag">CLO 4</p></li><li class="card"><h3>Integrate Faith and Mental Health</h3><p>Examine student mental health from a Christian perspective, and support students who see faith and counseling as being in conflict.</p><p class="tag">CLO 5</p></li></ol>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="pathH">
+  <h2 id="pathH">Your eight-week path</h2>
+  <p>We meet in person on six Wednesdays. There is no class in Week 4 (Veterans Day) or Week 6 (Thanksgiving). Select a week to see the topic and what to do.</p>
+  <div class="row" id="weekBtns" role="group" aria-label="Choose a week"></div>
+  <div id="weekPanel" class="panel" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="projH">
+  <h2 id="projH">Your projects across the term</h2>
+  <p>Several projects begin in Week 1 and build across the term. This table shows when each one happens.</p>
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Project timeline table, scrolls sideways on small screens">
+  <table class="t" id="gantt">
+    <caption>Project timeline by week</caption>
+    <thead><tr><th scope="col">Project</th><th scope="col">Wk 1</th><th scope="col">Wk 2</th><th scope="col">Wk 3</th><th scope="col">Wk 4 (off)</th><th scope="col">Wk 5</th><th scope="col">Wk 6 (off)</th><th scope="col">Wk 7</th><th scope="col">Wk 8</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="hint">Key: <span class="cell-a">Assigned</span> <span class="cell-c">Checkpoint</span> <span class="cell-w">Working</span> <span class="cell-d">Due</span></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="ptsH">
+  <h2 id="ptsH">How your 100 points add up</h2>
+  <p>Each point is one percent of your grade.</p>
+  <svg viewBox="0 0 800 70" role="img" aria-labelledby="ptsT" style="width:100%;height:auto">
+    <title id="ptsT">A bar divided by points: workshop 25, counseling paper 20, faith assignment 15, reading evidence 15, annotated bibliography 10, engagement 10, relaxing activity 5.</title>
+    <rect x="0" y="10" width="200" height="50" fill="#A8353A"/><rect x="200" y="10" width="160" height="50" fill="#7C2429"/>
+    <rect x="360" y="10" width="120" height="50" fill="#2A2422"/><rect x="480" y="10" width="120" height="50" fill="#5F5650"/>
+    <rect x="600" y="10" width="80" height="50" fill="#000"/><rect x="680" y="10" width="80" height="50" fill="#7C2429"/><rect x="760" y="10" width="40" height="50" fill="#A8353A"/>
+    <g font-family="Arial,sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">
+      <text x="100" y="40">Workshop 25</text><text x="280" y="40">Paper 20</text><text x="420" y="40">Faith 15</text><text x="540" y="40">Reading 15</text>
+      <text x="640" y="40">Bib 10</text><text x="720" y="40">Engage 10</text><text x="780" y="40">5</text>
+    </g>
+  </svg>
+  <details><summary>Show the points as a table</summary>
+  <table class="t"><caption>Graded work (100 points)</caption>
+  <thead><tr><th scope="col">Assignment</th><th scope="col">Points</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Professional Workshop Presentation on a Mental Health Topic</th><td>25</td></tr>
+  <tr><th scope="row">Counseling Paper on a Student Mental Health Topic</th><td>20</td></tr>
+  <tr><th scope="row">Christian Faith and Mental Health Assignment</th><td>15</td></tr>
+  <tr><th scope="row">Evidence of Class Reading and Preparation</th><td>15</td></tr>
+  <tr><th scope="row">Annotated Bibliography for the Counseling Paper</th><td>10</td></tr>
+  <tr><th scope="row">Class Engagement and Self-Evaluation</th><td>10</td></tr>
+  <tr><th scope="row">Leading a Relaxing Activity</th><td>5</td></tr>
+  </tbody></table></details>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="whereH">
+  <h2 id="whereH">Where do I go when...?</h2>
+  <label for="whereSel">Choose a question</label>
+  <select id="whereSel"><option value="">Select a question</option></select>
+  <div id="whereOut" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="readyH">
+  <h2 id="readyH">Get ready for Week 1</h2>
+  <p>Check off each item as you finish it.</p>
+  <div class="meter" aria-hidden="true"><span id="readyBar"></span></div>
+  <p id="readyCount" class="score" aria-live="polite"></p>
+  <ul class="checks" id="ready"></ul>
+</section>
+
+<footer>Azusa Pacific University, CCSD 583: Counseling Issues and Practices. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Branching conversation: uses #stepCount #progFill #say #opts #feedback #next #summary */
+function makeBranch(STEPS, ORDERS, who, finish){
+  let i=0,score=0;
+  function render(){const s=STEPS[i];$('stepCount').textContent=`Moment ${i+1} of ${STEPS.length}`;$('progFill').style.width=(i/STEPS.length*100)+'%';
+    $('say').textContent=s.say;$('feedback').innerHTML='';$('next').hidden=true;const box=$('opts');box.innerHTML='';
+    (ORDERS[i]||[0,1,2]).map(k=>s.opts[k]).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.t;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(o,b);box.appendChild(b);});}
+  function choose(o,btn){document.querySelectorAll('#opts .choice').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b===btn);});
+    $('feedback').innerHTML=`<div class="fb ${o.s===2?'good':o.s===1?'mid':'bad'}"><strong>${o.s===2?'Strong choice':o.s===1?'Partly there':'Try a different approach'}</strong>${o.f}</div>`;
+    score+=o.s;$('next').hidden=false;$('next').textContent=i===STEPS.length-1?'See how it went':'Continue';$('next').focus();}
+  $('next').onclick=()=>{i++;if(i<STEPS.length){render();$('say').focus();}else{$('progFill').style.width='100%';
+    $('summary').innerHTML=`<div class="panel" tabindex="-1" id="sumP"><h3>How it went</h3>${finish(score,STEPS.length*2)}<button type="button" class="btn ghost" id="again">Try the conversation again</button></div>`;
+    $('again').onclick=()=>{i=0;score=0;$('summary').innerHTML='';render();$('say').focus();};$('sumP').focus();}};
+  render();
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+const TOPICS=[
+ {n:'Recognize',w:'Weeks 1, 2, 3, 5, 7',q:'What are the critical mental health issues on campus, and what do they look like in students?',r:'Anxiety, eating disorders, substance misuse, depression, suicide, self-injury, grief, and interpersonal violence.',x:'Counseling Paper and Professional Workshop'},
+ {n:'Respond and refer',w:'Weeks 1, 4, 5, 8',q:'What should a student affairs professional say and do, and when is it time to connect a student to counseling or crisis care?',r:'A Model for Helping, referral readings, campus protocols, and crisis management.',x:'Professional Workshop and Class Engagement'},
+ {n:'Culture and faith',w:'Weeks 2, 3, 6',q:'How do culture, identity, and faith shape whether students see counseling as an option?',r:'Students with disabilities, community college, nontraditional, underrepresented, athletes, and military-connected students; the faith and mental health videos.',x:'Christian Faith and Mental Health Assignment and the Counseling Paper'}
+];
+const tabs=$('tabs');
+TOPICS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab'+i;b.textContent=t.n;b.setAttribute('aria-controls','tabpanel');b.onclick=()=>selTab(i);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:2))%3;selTab(n);$('tab'+n).focus();}};tabs.appendChild(b);});
+function selTab(i){TOPICS.forEach((_,k)=>{const b=$('tab'+k);b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});const t=TOPICS[i];$('tabpanel').setAttribute('aria-labelledby','tab'+i);
+ $('tabpanel').innerHTML=`<h3>${t.n} <span class="tag">${t.w}</span></h3><p><strong>The question:</strong> ${t.q}</p><p><strong>Where it shows up:</strong> ${t.r}</p><p style="margin:0"><strong>Major assignments:</strong> ${t.x}</p>`;}
+selTab(0);
+
+const WEEKS=[
+ ['Collegiate mental health and help-seeking','In class (begins 5:30 PM)','Review the syllabus and a model for helping; form workshop groups; sign up for a relaxing activity.'],
+ ['Anxiety, eating disorders, and substance misuse','In class','Topic approval for your paper is due before class.'],
+ ['Student-athletes and military-connected students','In class','Workshop confirmation before class; annotated bibliography due Sunday.'],
+ ['No class: Veterans Day','Week off','Draft your Counseling Paper and schedule your workshop. Optional referral readings.'],
+ ['Depression, suicide, self-injury, and grief','In class','Share what you learned from your bibliography; Counseling Paper due Thursday night.'],
+ ['No class: Thanksgiving week','Week off','Rest, connect with your workshop group, and work on the Christian Faith and Mental Health Assignment.'],
+ ['Interpersonal violence on campus','In class, with a guest speaker','Christian Faith and Mental Health Assignment due before class.'],
+ ['Campus crisis and resilience','In class','Workshop recording and results, reading evidence, and engagement self-evaluation due.']
+];
+const wb=$('weekBtns');
+WEEKS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent='Week '+(i+1);b.setAttribute('aria-pressed','false');b.onclick=()=>selWeek(i);wb.appendChild(b);});
+function selWeek(i){[...wb.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const w=WEEKS[i];
+ $('weekPanel').innerHTML=`<h3>Week ${i+1}: ${w[0]}</h3><p><strong>Meeting:</strong> ${w[1]}</p><p style="margin:0"><strong>Do this week:</strong> ${w[2]}</p>`;}
+selWeek(0);
+
+const G=[
+ ['Professional workshop (25 pts)',['a','w','c','w','w','w','w','d']],
+ ['Counseling paper (20 pts)',['a','c','w','w','d','','','']],
+ ['Annotated bibliography (10 pts)',['a','w','d','','','','','']],
+ ['Christian faith and mental health (15 pts)',['a','','','','','w','d','']],
+ ['Reading evidence (15 pts)',['a','w','w','','w','','w','d']],
+ ['Relaxing activity (5 pts)',['a','w','w','','w','','w','w']],
+ ['Engagement self-evaluation (10 pts)',['a','w','w','','w','','w','d']]
+];
+const LBL={a:['cell-a','Assigned'],c:['cell-c','Checkpoint'],w:['cell-w','Working'],d:['cell-d','Due']};
+$('gantt').querySelector('tbody').innerHTML=G.map(r=>`<tr><th scope="row">${r[0]}</th>${r[1].map(c=>c?`<td><span class="${LBL[c][0]}">${LBL[c][1]}</span></td>`:'<td><span class="sr">None</span></td>').join('')}</tr>`).join('');
+
+const WHERE=[
+ ['Where are the readings?','Course Readings: Where to Find Them in the Start Here module. Each Week Overview also lists that week\'s readings.'],
+ ['What is due this week?','Each Week Overview ends with a Due This Week list that links to every item.'],
+ ['Where can I get support if a topic is hard for me?','The Support for You page lists care resources. The University Counseling Center is at (626) 815-2109 (24/7 for urgent care), and you can call or text 988 at any time.'],
+ ['Who can attend our workshop?','Student affairs and higher education professionals at a campus of your choosing. Not students, and not your CCSD cohort. It must be live (in person strongly encouraged) and outside class time.'],
+ ['When do I lead the relaxing activity?','During the first 15 to 20 minutes of class in the week your group signs up for (Week 2, 3, 5, 7, or 8).'],
+ ['Can I use A.I.?','Yes. Say so clearly, fact-check everything, and add the disclosure appendix (tools, reflection, and transcript).'],
+ ['What if I cannot meet a deadline?','Talk with your instructor before the due date. Nothing is accepted more than two weeks late or after the term ends, and more than one late assignment limits your highest possible grade.']
+];
+WHERE.forEach((w,i)=>{const o=document.createElement('option');o.value=i;o.textContent=w[0];$('whereSel').appendChild(o);});
+$('whereSel').onchange=e=>{const v=e.target.value;$('whereOut').innerHTML=v===''?'':`<div class="fb good"><strong>${WHERE[v][0]}</strong>${WHERE[v][1]}</div>`;};
+
+const READY=['Read the Start Here page and the Support for You page.','Open the Week 1 Overview and read the six Week 1 readings.','Read the instructions for every assignment so you can plan the term.','Start your reading evidence (a typed journal or annotated PDFs).','Find one or two classmates and sign up to lead a relaxing activity.','Start thinking about a workshop group, topic, and campus.'];
+$('ready').innerHTML=READY.map((r,i)=>`<li><label><input type="checkbox" id="r${i}"> <span>${r}</span></label></li>`).join('');
+function upd(){const n=[...document.querySelectorAll('#ready input')].filter(c=>c.checked).length;$('readyBar').style.width=(n/READY.length*100)+'%';$('readyCount').textContent=`${n} of ${READY.length} done.`+(n===READY.length?' You are ready for Week 1.':'');}
+document.querySelectorAll('#ready input').forEach(c=>c.onchange=upd);upd();
+
+</script>
+</body>
+</html>

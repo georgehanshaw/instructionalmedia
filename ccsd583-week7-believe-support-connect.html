@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Believe, Support, Connect | CCSD 583</title>
+<meta name="description" content="Week 7 practice responding to interpersonal violence and sexual assault disclosures.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+.said{background:#fff;border-radius:12px 12px 12px 2px;padding:12px 16px;margin:10px 0 12px;border:1px solid var(--line)}
+.said .who{font-weight:700;color:var(--deep);font-size:.92rem}
+.said p{margin:2px 0 0;font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.care{background:#fff;border:1px solid var(--line);border-left:6px solid var(--deep);border-radius:10px;padding:12px 16px;margin:6px 0 10px}
+.care p{margin:0;max-width:none}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 583, Week 7</p>
+    <h1>Believe, support, connect</h1>
+    <p class="lede">Survivors of sexual assault and relationship violence need to be believed, protected, and supported. Practice responding to a disclosure, sort supportive and harmful responses, and recognize forms of abuse.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 220" role="img" aria-labelledby="artT">
+<title id="artT">A shield containing a heart, with three labels: Believe, Support, and Connect.</title>
+<path d="M180 20 l80 26 v54 c0 52 -40 86 -80 100 c-40 -14 -80 -48 -80 -100 v-54z" fill="#7C2429"/>
+<path d="M180 140 c-24 -18 -42 -32 -42 -52 c0 -13 10 -23 23 -23 c8 0 15 5 19 11 c4 -6 11 -11 19 -11 c13 0 23 10 23 23 c0 20 -18 34 -42 52z" fill="#F5F2EF"/>
+<g font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">
+<rect x="4" y="60" width="82" height="28" rx="14" fill="#2A2422"/><text x="45" y="79">Believe</text>
+<rect x="274" y="60" width="82" height="28" rx="14" fill="#2A2422"/><text x="315" y="79">Support</text>
+<rect x="139" y="186" width="82" height="28" rx="14" fill="#5F5650"/><text x="180" y="205">Connect</text></g>
+</svg></div>
+</header>
+<div class="care" role="note"><p><strong>Take care of yourself.</strong> This page touches on difficult topics. Step away whenever you need to.
+APU students can reach the University Counseling Center at (626) 815-2109 (24/7; follow the prompts for urgent care). In a crisis, call or text 988 at any time. In an emergency, call 911.</p></div>
+<section aria-labelledby="simH">
+  <h2 id="simH">When a student discloses</h2>
+  <p>You supervise student staff in the campus activities office. Jordan (fictional), one of your student employees, asks to talk privately after a shift. Choose what you would say.</p>
+  <div class="panel" id="stage">
+    <div class="meter" aria-hidden="true"><span id="progFill"></span></div>
+    <p class="hint" id="stepCount" style="margin-top:8px"></p>
+    <div class="said"><span class="who">Jordan</span><p id="say" tabindex="-1"></p></div>
+    <fieldset style="border:0;margin:0;padding:0"><legend class="sr">Choose your response</legend><div id="opts"></div></fieldset>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn" id="next" hidden>Continue</button></div>
+  </div>
+  <div id="summary"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="respH">
+  <h2 id="respH">Supportive or harmful?</h2>
+  <p>White Kress, Trippany, and Nolan (2003) emphasize responding to survivors with belief, respect, and control returned to the survivor. Sort each response.</p>
+  <ol class="sorter" id="resp"></ol>
+  <p class="score" id="respScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="typesH">
+  <h2 id="typesH">Recognizing relationship abuse</h2>
+  <p>Abuse is not only physical. Using the Types of Abuse reading, sort each behavior. Patterns like these appear on the Power and Control Wheel we will use in class.</p>
+  <ol class="sorter" id="types"></ol>
+  <p class="score" id="typesScore" aria-live="polite"></p>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="knowH">
+  <h2 id="knowH">Know before you need it</h2>
+  <ul class="checks" id="know"></ul>
+  <p class="hint">APU Title IX Office: (626) 815-2065. Campus Safety: (626) 815-5000. University Counseling Center (confidential): (626) 815-2109.</p>
+</section>
+
+<footer>Azusa Pacific University, CCSD 583: Counseling Issues and Practices. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Branching conversation: uses #stepCount #progFill #say #opts #feedback #next #summary */
+function makeBranch(STEPS, ORDERS, who, finish){
+  let i=0,score=0;
+  function render(){const s=STEPS[i];$('stepCount').textContent=`Moment ${i+1} of ${STEPS.length}`;$('progFill').style.width=(i/STEPS.length*100)+'%';
+    $('say').textContent=s.say;$('feedback').innerHTML='';$('next').hidden=true;const box=$('opts');box.innerHTML='';
+    (ORDERS[i]||[0,1,2]).map(k=>s.opts[k]).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.t;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(o,b);box.appendChild(b);});}
+  function choose(o,btn){document.querySelectorAll('#opts .choice').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b===btn);});
+    $('feedback').innerHTML=`<div class="fb ${o.s===2?'good':o.s===1?'mid':'bad'}"><strong>${o.s===2?'Strong choice':o.s===1?'Partly there':'Try a different approach'}</strong>${o.f}</div>`;
+    score+=o.s;$('next').hidden=false;$('next').textContent=i===STEPS.length-1?'See how it went':'Continue';$('next').focus();}
+  $('next').onclick=()=>{i++;if(i<STEPS.length){render();$('say').focus();}else{$('progFill').style.width='100%';
+    $('summary').innerHTML=`<div class="panel" tabindex="-1" id="sumP"><h3>How it went</h3>${finish(score,STEPS.length*2)}<button type="button" class="btn ghost" id="again">Try the conversation again</button></div>`;
+    $('again').onclick=()=>{i=0;score=0;$('summary').innerHTML='';render();$('say').focus();};$('sumP').focus();}};
+  render();
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+makeBranch([
+ {say:"Can I tell you something? But you have to promise you won't tell anyone.",opts:[
+  {t:"I want you to be able to trust me, so before you share, I want to be honest: depending on what you tell me, I may need to let our Title IX office know. If you want to talk with someone fully confidential, the counseling center is an option. I'm still glad to listen.",s:2,f:"Being clear about your obligations before a disclosure respects the student's choice about what to share and with whom."},
+  {t:"Of course. I won't tell anyone.",s:0,f:"You may not be able to keep that promise. Breaking it later can feel like another betrayal."},
+  {t:"Okay, go ahead.",s:1,f:"Warm, but the student does not know what you may have to do with what they share."}]},
+ {say:"Something happened at a party last weekend. I'd been drinking and I don't remember everything. I keep thinking it's my fault.",opts:[
+  {t:"Why were you drinking so much?",s:0,f:"This question blames the student. Never ask questions that suggest they caused what happened."},
+  {t:"Thank you for trusting me with this. What happened is not your fault.",s:2,f:"Belief and a clear statement that it is not their fault are among the most important things a survivor can hear."},
+  {t:"Can you walk me through exactly what happened?",s:1,f:"You do not need details. Pressing for them can be retraumatizing; let the student share what they choose."}]},
+ {say:"I don't know if I want to report it. I don't want everyone to know.",opts:[
+  {t:"You need to report it so this doesn't happen to someone else.",s:0,f:"Pressure takes control away from the survivor. The decision is theirs."},
+  {t:"Let's not worry about that right now.",s:1,f:"Gentle, but the student may want to understand their options."},
+  {t:"That's your decision to make. I can share what your options are, including confidential support and reporting, and you can decide what feels right, now or later.",s:2,f:"Returning control and offering information supports the student's own choice."}]},
+ {say:"I haven't been sleeping, and I can't focus in class or at work.",opts:[
+  {t:"That makes sense after what you've been through. The counseling center offers confidential support, and the Title IX office can help with things like class or work adjustments, even if you don't make a formal report. Would you like help connecting with either?",s:2,f:"You normalize the response and offer concrete, optional support."},
+  {t:"Try to put it behind you and focus on school.",s:0,f:"This minimizes the impact and leaves the student without support."},
+  {t:"Maybe take a few days off work.",s:1,f:"Kind and practical, but it misses the broader support available."}]},
+ {say:"Thanks for listening. I didn't know who else to tell.",opts:[
+  {t:"I'm really glad you told me. I'll check in with you later this week, and you can reach the counseling center anytime at (626) 815-2109.",s:2,f:"Ending with care, a follow-up plan, and a way to get help any time."},
+  {t:"No problem. Let me know if anything else comes up.",s:1,f:"Friendly, but without a follow-up the student may feel alone again."},
+  {t:"Okay. Remember to be more careful at parties.",s:0,f:"This shifts blame onto the student and can undo the trust you built."}]}
+],[[1,2,0],[2,1,0],[2,0,1],[1,0,2],[2,1,0]],'Jordan',(sc,max)=>`<p><strong>${sc} of ${max} points.</strong> ${sc>=8?'Jordan felt believed, kept control of their choices, and knows where to get support.':sc>=5?'Jordan felt partly supported. Look at the moments marked partly there.':'Try again. Lead with belief, avoid blame, and let the student make the choices.'}</p>
+ <p>The pattern: <strong>be honest about your role</strong>, <strong>believe</strong>, <strong>do not blame</strong>, <strong>return control</strong>, <strong>offer options</strong>, and <strong>follow up</strong>.</p>`);
+
+makeSorter('resp',[
+ {t:'"I believe you."',a:0,w:'Belief is one of the most powerful things a survivor can hear.'},
+ {t:'"What were you wearing?"',a:1,w:'This blames the survivor. Clothing never causes assault.'},
+ {t:'"You did the right thing by telling someone."',a:0,w:'Affirms the courage it took to disclose.'},
+ {t:'"Why didn\'t you just leave the relationship?"',a:1,w:'Leaving can be complicated and even dangerous. This question blames the survivor.'},
+ {t:'"You\'re in charge of what happens next. I\'ll support whatever you decide."',a:0,w:'Returning control is central to a survivor-centered response.'},
+ {t:'"Are you sure it wasn\'t just a misunderstanding?"',a:1,w:'Doubting the survivor can cause real harm and discourage them from seeking help.'}
+],['Supportive','Harmful'],'respScore');
+
+makeSorter('types',[
+ {t:'Demanding a partner\'s passwords and checking their phone every day.',a:1,w:'Monitoring and controlling someone\'s phone or accounts is digital abuse.'},
+ {t:'Putting a partner down in front of friends and pressuring them to stop seeing those friends.',a:0,w:'Humiliation and isolation are forms of emotional and verbal abuse.'},
+ {t:'Taking a partner\'s paycheck and giving them an allowance.',a:2,w:'Controlling someone\'s money is financial abuse.'},
+ {t:'Grabbing or pushing a partner during an argument.',a:3,w:'Any unwanted physical force is physical abuse.'},
+ {t:'Tracking a partner\'s location through an app without their consent.',a:1,w:'Using technology to monitor someone is digital abuse.'},
+ {t:'Threatening to share private photos if a partner leaves.',a:1,w:'Threats involving images or messages are digital abuse, and often emotional abuse too.'}
+],['Emotional and verbal','Digital','Financial','Physical'],'typesScore');
+
+const K=['I know whether my role requires me to report what a student tells me, and to whom.','I know how to reach APU\'s Title IX office and how to make a report.','I know the difference between confidential resources (like counseling) and private ones.','I can explain to a student that supportive measures may be available even without a formal report.','I know how to take care of myself after a hard conversation.'];
+$('know').innerHTML=K.map((k,i)=>`<li><label><input type="checkbox" id="k${i}"> <span>${k}</span></label></li>`).join('');
+
+</script>
+</body>
+</html>

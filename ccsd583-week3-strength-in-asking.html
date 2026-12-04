@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength in Asking | CCSD 583</title>
+<meta name="description" content="Week 3 practice with student-athletes, military-connected students, and annotations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+.said{background:#fff;border-radius:12px 12px 12px 2px;padding:12px 16px;margin:10px 0 12px;border:1px solid var(--line)}
+.said .who{font-weight:700;color:var(--deep);font-size:.92rem}
+.said p{margin:2px 0 0;font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.care{background:#fff;border:1px solid var(--line);border-left:6px solid var(--deep);border-radius:10px;padding:12px 16px;margin:6px 0 10px}
+.care p{margin:0;max-width:none}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 583, Week 3</p>
+    <h1>Strength in asking</h1>
+    <p class="lede">Athletic and military cultures often prize toughness and self-reliance, which can make asking for help feel risky. Practice a conversation with an injured student-athlete, consider military-connected students, and sharpen your annotations.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 230" role="img" aria-labelledby="artT">
+<title id="artT">An athlete's jersey and a pair of military-style boots side by side, with a small speech bubble reading help.</title>
+<path d="M60 60 l30 -20 h40 l30 20 l-18 26 l-12 -8 v100 h-60 v-100 l-12 8z" fill="#A8353A"/>
+<text x="110" y="130" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<path d="M210 120 h40 v50 h34 q12 0 12 14 v8 h-86z" fill="#2A2422"/><path d="M262 130 h34 v40 h0" fill="none"/>
+<path d="M256 110 h30 v52 h30 q10 0 10 12 v8 h-70z" fill="#5F5650"/>
+<rect x="250" y="30" width="80" height="40" rx="16" fill="#F5F2EF" stroke="#7C2429" stroke-width="2"/><path d="M262 70 l-6 12 l16 -12z" fill="#F5F2EF" stroke="#7C2429" stroke-width="2"/>
+<text x="290" y="56" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#7C2429" text-anchor="middle">help?</text>
+</svg></div>
+</header>
+
+<section aria-labelledby="simH">
+  <h2 id="simH">A conversation with Marcus</h2>
+  <p>You advise student-athletes. Marcus (fictional), a junior on the basketball team, was injured six weeks ago. His grades have dropped and teammates say he has pulled away. He comes to your office for a scheduled academic check-in.</p>
+  <div class="panel" id="stage">
+    <div class="meter" aria-hidden="true"><span id="progFill"></span></div>
+    <p class="hint" id="stepCount" style="margin-top:8px"></p>
+    <div class="said"><span class="who">Marcus</span><p id="say" tabindex="-1"></p></div>
+    <fieldset style="border:0;margin:0;padding:0"><legend class="sr">Choose your response</legend><div id="opts"></div></fieldset>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn" id="next" hidden>Continue</button></div>
+  </div>
+  <div id="summary"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="milH">
+  <h2 id="milH">Military-connected students</h2>
+  <p>Bonar (2016) addresses the needs of military-connected students. Before you open each note, think about how the experience might shape a student's view of asking for help.</p>
+  <details><summary>A veteran who is older than classmates and recently left the service</summary><p>The transition can mean a loss of structure, purpose, and community. Peers who served, veteran services offices, and staff who understand military culture can make support feel familiar rather than foreign.</p></details>
+  <details><summary>A student in the reserves who may be called away mid-term</summary><p>Uncertainty and disruption can add stress. Flexible academic options and a clear point of contact help, as does checking in after a return.</p></details>
+  <details><summary>A student whose parent is currently deployed</summary><p>Military-connected students include family members. Worry about a loved one can affect sleep, focus, and mood, and may not be visible unless someone asks.</p></details>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="annH">
+  <h2 id="annH">Strong annotation or weak?</h2>
+  <p>Your Annotated Bibliography is due Sunday. Each annotation should be in your own words, capture key findings, evaluate the source, and say how you will use it. Sort these examples (the sources are fictional).</p>
+  <ol class="sorter" id="ann"></ol>
+  <p class="score" id="annScore" aria-live="polite"></p>
+</section>
+
+<footer>Azusa Pacific University, CCSD 583: Counseling Issues and Practices. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Branching conversation: uses #stepCount #progFill #say #opts #feedback #next #summary */
+function makeBranch(STEPS, ORDERS, who, finish){
+  let i=0,score=0;
+  function render(){const s=STEPS[i];$('stepCount').textContent=`Moment ${i+1} of ${STEPS.length}`;$('progFill').style.width=(i/STEPS.length*100)+'%';
+    $('say').textContent=s.say;$('feedback').innerHTML='';$('next').hidden=true;const box=$('opts');box.innerHTML='';
+    (ORDERS[i]||[0,1,2]).map(k=>s.opts[k]).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.t;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(o,b);box.appendChild(b);});}
+  function choose(o,btn){document.querySelectorAll('#opts .choice').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b===btn);});
+    $('feedback').innerHTML=`<div class="fb ${o.s===2?'good':o.s===1?'mid':'bad'}"><strong>${o.s===2?'Strong choice':o.s===1?'Partly there':'Try a different approach'}</strong>${o.f}</div>`;
+    score+=o.s;$('next').hidden=false;$('next').textContent=i===STEPS.length-1?'See how it went':'Continue';$('next').focus();}
+  $('next').onclick=()=>{i++;if(i<STEPS.length){render();$('say').focus();}else{$('progFill').style.width='100%';
+    $('summary').innerHTML=`<div class="panel" tabindex="-1" id="sumP"><h3>How it went</h3>${finish(score,STEPS.length*2)}<button type="button" class="btn ghost" id="again">Try the conversation again</button></div>`;
+    $('again').onclick=()=>{i=0;score=0;$('summary').innerHTML='';render();$('say').focus();};$('sumP').focus();}};
+  render();
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+makeBranch([
+ {say:"Coach said I should check in with you about my grades. I'm fine, though. Just busy with rehab.",opts:[
+  {t:"Thanks for coming in. Rehab on top of classes is a lot. How has this semester been for you since the injury?",s:2,f:"You acknowledge his situation and open the door without labeling anything."},
+  {t:"Your grades dropped a lot. What happened?",s:1,f:"Honest, but it can feel like an accusation and may make him defensive."},
+  {t:"Okay, let's just look at your schedule then.",s:0,f:"Accepting \"I'm fine\" at face value misses the concern that brought him here."}]},
+ {say:"Honestly? It's weird not being on the court. Basketball is kind of who I am. Without it I don't really know what to do with myself.",opts:[
+  {t:"So the injury took away more than playing time. It took away a big part of how you see yourself.",s:2,f:"A reflection that names the loss of athletic identity, which is often at the heart of an injured athlete's struggle."},
+  {t:"You'll be back on the court before you know it.",s:0,f:"Reassurance skips past what he just shared, and recovery is not guaranteed."},
+  {t:"Have you thought about other activities you could join?",s:1,f:"Possibly useful later, but it moves to solutions before he feels understood."}]},
+ {say:"Yeah. And I can't really talk to the guys about it. You don't show weakness on this team.",opts:[
+  {t:"A lot of athletes feel that way. I'd see talking to someone as part of your recovery, the same way rehab is for your knee.",s:2,f:"Framing help-seeking as part of training respects athletic culture and lowers stigma."},
+  {t:"That's a toxic team culture. You should tell your coach.",s:0,f:"Criticizing his team can make him defensive and protective of it."},
+  {t:"It's okay to be weak sometimes.",s:1,f:"Kind, but it accepts his frame that asking for help is weakness."}]},
+ {say:"I don't know. I don't want anyone to think I'm not tough enough. Would people find out?",opts:[
+  {t:"Counseling here is confidential. Coaches and teammates are not told unless you choose to share. Some athletic departments also have a sport psychologist; we could look into that together.",s:2,f:"You address his specific fear accurately and offer options that may feel more familiar to an athlete."},
+  {t:"I can't promise anything.",s:0,f:"Vague and alarming. Explain confidentiality accurately instead."},
+  {t:"Nobody will care, honestly.",s:1,f:"It dismisses a real concern for him, and it does not explain how confidentiality works."}]},
+ {say:"Maybe. I guess I could try one session.",opts:[
+  {t:"That takes courage. Want to call together now and set it up? I'll check in with you next week either way.",s:2,f:"A warm referral and a plan to follow up turn \"maybe\" into a real step."},
+  {t:"Great. The counseling center's number is on their website.",s:1,f:"Correct but cold. A warm handoff is more likely to happen."},
+  {t:"Okay, let me know if you ever actually go.",s:0,f:"This sounds doubtful and puts all the work on him."}]}
+],[[1,0,2],[2,0,1],[0,2,1],[1,2,0],[2,1,0]],'Marcus',(sc,max)=>`<p><strong>${sc} of ${max} points.</strong> ${sc>=8?'Marcus felt understood and is ready to take a first step.':sc>=5?'Marcus is open, but still hesitant. Look at the moments marked partly there.':'Try again. Start from his loss and his culture rather than from his grades.'}</p>
+ <p>Notice how athletic culture shaped the conversation: identity tied to sport, the fear of looking weak, and worry about who would find out. Ballesteros and Tran (2020) and Ryan et al. (2018) explore these themes.</p>`);
+
+makeSorter('ann',[
+ {t:'Rivera and Cole (2022) surveyed 400 student-athletes at three universities and found that worry about how coaches would react was the most common reason athletes avoided counseling. The sample is limited to Division I programs, so results may not apply to smaller schools. I will use it in my literature review to explain why athletes underuse counseling.',a:0,w:'Own words, key finding, an honest limit, and a clear use in the paper.'},
+ {t:'This article examines student-athletes and mental health. It discusses findings and implications for practice.',a:1,w:'Too general. What did it find, how strong is it, and how will you use it?'},
+ {t:'(A paragraph copied word for word from the article\'s abstract.)',a:1,w:'Annotations must be in your own words, not the abstract.'},
+ {t:'Nguyen (2021) compared help-seeking among athletes of color and white athletes using campus survey data, and found athletes of color were less likely to have used counseling. The study is cross-sectional, so it cannot explain why. This supports my implications section on culturally responsive outreach.',a:0,w:'Summarizes, evaluates the design, and connects the source to a specific section of the paper.'},
+ {t:'Great article, very helpful, will use.',a:1,w:'No summary, no evaluation, no specific use.'}
+],['Strong annotation','Weak annotation'],'annScore');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Students Where They Are | CCSD 583</title>
+<meta name="description" content="Week 1 practice with a model for helping and help-seeking barriers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A8353A; --deep:#7C2429; --black:#000; --ink:#2A2422; --muted:#5F5650;
+  --paper:#FFFFFF; --cream:#F5F2EF; --line:#E3DDD7; --tint:#F6E9EA;
+  --good:#2F6B4F; --good-bg:#E8F2EC; --mid:#7A5000; --mid-bg:#FBF1DC; --bad:#9B2C2C; --bad-bg:#F8E6E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.embedded,html.embedded body{overflow-y:hidden}
+body{font-family:var(--sans);font-size:17px;line-height:1.6}
+#app{max-width:900px;margin:0 auto;padding:0 20px 28px}
+.bar{display:flex;height:12px;border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:22px}
+.bar span:first-child{flex:1;background:var(--brick)} .bar span:last-child{width:72px;background:var(--black)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.15;color:var(--deep);margin:0 0 8px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--deep);margin:34px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--deep);margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:1.08rem;color:var(--ink)}
+.course{font-size:.95rem;color:var(--muted);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{max-width:360px}}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.panel h3:first-child{margin-top:0}
+.rule{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:36px 0 0}
+.rule span:first-child{width:40px;background:var(--black)} .rule span:last-child{flex:1;background:var(--brick)}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+.btn{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:999px;padding:9px 20px;font-weight:600}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:5px 14px;font-size:.92rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.choice:hover{border-color:var(--brick)}
+.choice[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.choice:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 16px;margin:10px 0;border-left:6px solid}
+.fb.good{background:var(--good-bg);border-color:var(--good)} .fb.mid{background:var(--mid-bg);border-color:var(--mid)} .fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong:first-child{display:block;margin-bottom:2px}
+.fb.good strong:first-child{color:var(--good)} .fb.mid strong:first-child{color:var(--mid)} .fb.bad strong:first-child{color:var(--bad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:600;background:var(--tint);color:var(--deep)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* sorter */
+.sorter{padding-left:22px}
+.sorter li{margin:0 0 16px}
+.sorter .stmt{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.seg button:hover{border-color:var(--brick)}
+.seg button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.seg button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-disabled="true"]{cursor:default}
+.why{font-size:.95rem;margin:6px 0 0}
+.score{font-weight:600;color:var(--deep)}
+/* order */
+.order{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;counter-increment:o}
+.order li::before{content:counter(o);display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700}
+.order li .txt{flex:1}
+.order li.ok{border-color:var(--good);background:var(--good-bg)} .order li.no{border-color:var(--bad);background:var(--bad-bg)}
+.mv{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--deep);font-weight:700}
+.mv:hover{border-color:var(--brick)}
+/* forms */
+label{font-weight:600;display:block;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.92rem}
+select,input[type=text],input[type=number],textarea{width:100%;border:2px solid #8C8079;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{background:#fff;border:2px dashed var(--brick);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.1rem;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--deep)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--brick);flex:0 0 auto}
+.flag{font-size:.92rem;margin:4px 0 0}
+.flag.bad{color:var(--bad)} .flag.good{color:var(--good)}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.96rem;background:#fff}
+table.t caption{text-align:left;font-weight:700;color:var(--deep);padding-bottom:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t thead th{background:var(--deep);color:#fff}
+.said{background:#fff;border-radius:12px 12px 12px 2px;padding:12px 16px;margin:10px 0 12px;border:1px solid var(--line)}
+.said .who{font-weight:700;color:var(--deep);font-size:.92rem}
+.said p{margin:2px 0 0;font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.care{background:#fff;border:1px solid var(--line);border-left:6px solid var(--deep);border-radius:10px;padding:12px 16px;margin:6px 0 10px}
+.care p{margin:0;max-width:none}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="hero">
+  <div>
+    <p class="course">CCSD 583, Week 1</p>
+    <h1>Meeting students where they are</h1>
+    <p class="lede">Most students who struggle never walk into a counseling center on their own. Practice a helping conversation, put the steps of a helping model in order, and sort the barriers that keep students from seeking help.</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 360 230" role="img" aria-labelledby="artT">
+<title id="artT">Two people seated facing each other in conversation, with speech bubbles showing listening and understanding.</title>
+<rect x="0" y="200" width="360" height="6" rx="3" fill="#E3DDD7"/>
+<circle cx="100" cy="92" r="20" fill="#2A2422"/><path d="M70 170 q30 -60 60 0z" fill="#7C2429"/><rect x="66" y="168" width="70" height="10" rx="4" fill="#5F5650"/>
+<circle cx="260" cy="92" r="20" fill="#5F5650"/><path d="M230 170 q30 -60 60 0z" fill="#A8353A"/><rect x="226" y="168" width="70" height="10" rx="4" fill="#5F5650"/>
+<rect x="120" y="22" width="80" height="36" rx="14" fill="#F5F2EF" stroke="#7C2429" stroke-width="2"/><path d="M130 58 l-8 12 l18 -12z" fill="#F5F2EF" stroke="#7C2429" stroke-width="2"/>
+<g fill="#7C2429"><circle cx="146" cy="40" r="4"/><circle cx="160" cy="40" r="4"/><circle cx="174" cy="40" r="4"/></g>
+<rect x="196" y="28" width="56" height="28" rx="12" fill="#7C2429"/><path d="M236 56 l10 10 l-2 -10z" fill="#7C2429"/>
+<path d="M214 42 q10 10 20 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+</header>
+
+<section aria-labelledby="simH">
+  <h2 id="simH">A conversation with Maya</h2>
+  <p>You are a residence director. Maya (fictional), a first-year student, stops by your office in late October. She has been missing classes and looks exhausted. Choose what you would say at each moment.</p>
+  <div class="panel" id="stage">
+    <div class="meter" aria-hidden="true"><span id="progFill"></span></div>
+    <p class="hint" id="stepCount" style="margin-top:8px"></p>
+    <div class="said"><span class="who">Maya</span><p id="say" tabindex="-1"></p></div>
+    <fieldset style="border:0;margin:0;padding:0"><legend class="sr">Choose your response</legend><div id="opts"></div></fieldset>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn" id="next" hidden>Continue</button></div>
+  </div>
+  <div id="summary"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="modelH">
+  <h2 id="modelH">Put a helping conversation in order</h2>
+  <p>Egan's Skilled Helper model moves from the current picture, to the preferred picture, to the way forward. Put these steps of a helping conversation in order.</p>
+  <ol class="order" id="mdl"></ol>
+  <p class="sr" aria-live="polite" id="mdlLive"></p>
+  <div class="row"><button type="button" class="btn" id="mdlCheck">Check my order</button><button type="button" class="btn ghost" id="mdlReset">Shuffle again</button></div>
+  <div id="mdlFb" aria-live="polite"></div>
+</section>
+
+<div class="rule" aria-hidden="true"><span></span><span></span></div>
+<section aria-labelledby="barH">
+  <h2 id="barH">Why students do not seek help</h2>
+  <p>This week's readings ask a hard question: what about students who need help but do not seek it? Sort each reason a student might give into the kind of barrier it represents. Knowing the kind of barrier helps you choose how to respond.</p>
+  <ol class="sorter" id="bar"></ol>
+  <p class="score" id="barScore" aria-live="polite"></p>
+</section>
+
+<footer>Azusa Pacific University, CCSD 583: Counseling Issues and Practices. Practice activity; nothing on this page is graded or saved.</footer>
+</main>
+<script>
+(function(){
+  var embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  var last = 0;
+  function send(){
+    var app = document.getElementById('app');
+    var h = Math.ceil(app.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage(JSON.stringify({subject:'lti.frameResize', height:h}), '*'); } catch(e) {}
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.getElementById('app'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+  setTimeout(send, 300);
+  window.__resize = send;
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* Sorter: each statement gets a group of label buttons; immediate feedback. */
+function makeSorter(olId, items, labels, scoreId, opts){
+  opts = opts || {};
+  const ol = $(olId); let answered = 0, correct = 0;
+  function build(){
+    ol.innerHTML=''; answered=0; correct=0; $(scoreId).textContent='';
+    items.forEach((q,qi)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<p class="stmt" id="${olId}s${qi}">${opts.quote?'“'+esc(q.t)+'”':esc(q.t)}</p><div class="seg" role="group" aria-labelledby="${olId}s${qi}"></div><p class="why" aria-live="polite"></p>`;
+      const seg=li.querySelector('.seg');
+      labels.forEach((l,k)=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=l;
+        b.onclick=()=>{
+          if(seg.dataset.done) return;
+          seg.dataset.done=1; answered++;
+          const right = Array.isArray(q.a) ? q.a.includes(k) : k===q.a; if(right) correct++;
+          const best = Array.isArray(q.a) ? q.a[0] : q.a;
+          seg.querySelectorAll('button').forEach((x,xi)=>{ if(xi===best || (Array.isArray(q.a)&&q.a.includes(xi)&&x===b)) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); x.setAttribute('aria-disabled','true'); });
+          li.querySelector('.why').innerHTML=`<strong>${right?'Correct.':'Not quite. The best fit is '+esc(labels[best])+'.'}</strong> ${q.w}`;
+          if(answered===items.length){ $(scoreId).textContent=`You matched ${correct} of ${items.length}. `+(opts.done?opts.done(correct,items.length):''); }
+        };
+        seg.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  build();
+  return {reset:build};
+}
+/* Order: move items up or down with buttons, then check. */
+function makeOrder(olId, steps, checkId, fbId, liveId){
+  const ol=$(olId); let order=[];
+  function shuffle(){ order=steps.map((_,i)=>i); do{ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }while(order.every((v,i)=>v===i)); }
+  function render(focusIdx, dir){
+    ol.innerHTML='';
+    order.forEach((si,pos)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<span class="txt">${esc(steps[si])}</span><button type="button" class="mv" aria-label="Move up: ${esc(steps[si])}" ${pos===0?'disabled':''}>&#8593;</button><button type="button" class="mv" aria-label="Move down: ${esc(steps[si])}" ${pos===order.length-1?'disabled':''}>&#8595;</button>`;
+      const [up,down]=li.querySelectorAll('button');
+      up.onclick=()=>move(pos,-1); down.onclick=()=>move(pos,1);
+      ol.appendChild(li);
+    });
+    if(focusIdx!=null){ const btns=ol.children[focusIdx].querySelectorAll('button'); const b = (dir<0 && !btns[0].disabled)||btns[1].disabled ? btns[0] : btns[1]; b.focus(); }
+  }
+  function move(pos,d){
+    const np=pos+d; if(np<0||np>=order.length) return;
+    [order[pos],order[np]]=[order[np],order[pos]];
+    $(fbId).innerHTML='';
+    render(np,d);
+    $(liveId).textContent=`${steps[order[np]]} moved to position ${np+1} of ${order.length}.`;
+  }
+  $(checkId).onclick=()=>{
+    let ok=0;
+    [...ol.children].forEach((li,pos)=>{ const good=order[pos]===pos; li.classList.toggle('ok',good); li.classList.toggle('no',!good); if(good) ok++; });
+    const all=ok===steps.length;
+    $(fbId).innerHTML=`<div class="fb ${all?'good':'mid'}"><strong>${all?'All in order.':ok+' of '+steps.length+' are in the right place.'}</strong>${all?'':'Items outlined in red are out of place. Move them and check again.'}</div>`;
+  };
+  shuffle(); render();
+  return {reset:()=>{shuffle();render();$(fbId).innerHTML='';}};
+}
+/* Branching conversation: uses #stepCount #progFill #say #opts #feedback #next #summary */
+function makeBranch(STEPS, ORDERS, who, finish){
+  let i=0,score=0;
+  function render(){const s=STEPS[i];$('stepCount').textContent=`Moment ${i+1} of ${STEPS.length}`;$('progFill').style.width=(i/STEPS.length*100)+'%';
+    $('say').textContent=s.say;$('feedback').innerHTML='';$('next').hidden=true;const box=$('opts');box.innerHTML='';
+    (ORDERS[i]||[0,1,2]).map(k=>s.opts[k]).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o.t;b.setAttribute('aria-pressed','false');b.onclick=()=>choose(o,b);box.appendChild(b);});}
+  function choose(o,btn){document.querySelectorAll('#opts .choice').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b===btn);});
+    $('feedback').innerHTML=`<div class="fb ${o.s===2?'good':o.s===1?'mid':'bad'}"><strong>${o.s===2?'Strong choice':o.s===1?'Partly there':'Try a different approach'}</strong>${o.f}</div>`;
+    score+=o.s;$('next').hidden=false;$('next').textContent=i===STEPS.length-1?'See how it went':'Continue';$('next').focus();}
+  $('next').onclick=()=>{i++;if(i<STEPS.length){render();$('say').focus();}else{$('progFill').style.width='100%';
+    $('summary').innerHTML=`<div class="panel" tabindex="-1" id="sumP"><h3>How it went</h3>${finish(score,STEPS.length*2)}<button type="button" class="btn ghost" id="again">Try the conversation again</button></div>`;
+    $('again').onclick=()=>{i=0;score=0;$('summary').innerHTML='';render();$('say').focus();};$('sumP').focus();}};
+  render();
+}
+/* Copy and download helpers */
+function copyText(text, statusId){
+  const done=()=>{$(statusId).textContent='Copied to your clipboard.';};
+  const fail=()=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){$(statusId).textContent='Copy did not work here. Use Download instead.';} ta.remove();};
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fail); } else fail();
+}
+function downloadText(text, name, statusId){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  if(statusId) $(statusId).textContent='Downloaded '+name+'.';
+}
+
+
+makeBranch([
+ {say:"Hi. Sorry, I know you're busy. I just... I don't really know why I'm here.",opts:[
+  {t:"I'm glad you stopped by. Have a seat; I have time. What's been going on?",s:2,f:"Welcoming her and giving her your attention is the first helping skill: attending."},
+  {t:"No problem. Is this about a roommate issue or a maintenance request?",s:0,f:"Jumping to categories cuts her off before she can tell her story."},
+  {t:"You look really tired. Are you sleeping okay?",s:1,f:"Caring and observant, but a closed question can narrow the conversation too soon."}]},
+ {say:"I just feel behind in everything. I can't sleep, I miss home, and I've skipped a few classes because I can't face them.",opts:[
+  {t:"You'll be fine. Everyone feels like this the first semester.",s:0,f:"Reassurance can feel dismissive. It skips over what she just shared."},
+  {t:"It sounds like you're exhausted and overwhelmed, and missing home is making all of it heavier.",s:2,f:"Reflecting both content and feeling shows you understand, and invites her to keep going."},
+  {t:"Have you tried making a schedule?",s:1,f:"Advice may help later, but it is early. Understand first, then problem-solve."}]},
+ {say:"Yeah. My parents keep saying I'm so lucky to be here, so I feel like I can't tell them.",opts:[
+  {t:"That sounds lonely, carrying this without telling them. What would you want them to understand?",s:2,f:"An open question that deepens the current picture and respects her family context."},
+  {t:"You should just tell them. They'd want to know.",s:0,f:"Telling her what to do overlooks the pressure she described, which may be shaped by family and culture."},
+  {t:"Lots of students feel pressure from their parents.",s:1,f:"Normalizing can help a little, but it moves the focus away from Maya."}]},
+ {say:"I guess I want to feel like myself again. Like I can actually do this.",opts:[
+  {t:"What would one small sign look like this week that you're starting to feel more like yourself?",s:2,f:"Helping her picture a realistic, specific goal is the heart of Stage 2."},
+  {t:"Great, so let's get you back to all your classes tomorrow.",s:1,f:"A goal, but yours, and maybe too big. Let her shape it."},
+  {t:"You will. College gets easier.",s:0,f:"A promise you cannot make, and it does not help her plan."}]},
+ {say:"Maybe sleeping more, and going to my classes. But I don't think I need counseling. That's for people with real problems.",opts:[
+  {t:"A lot of students feel that way. Counselors here help with exactly this kind of stress. Would you be willing to call the counseling center with me now, just to see what they offer?",s:2,f:"You respond to the stigma gently and offer a warm referral, with her consent and your support."},
+  {t:"Okay. Here's a flyer if you change your mind.",s:1,f:"A start, but a cold referral is easy to set aside. Offering to help her connect is stronger."},
+  {t:"If you don't go to counseling, I'll have to report this.",s:0,f:"A threat can damage trust. If you are worried about safety, follow your campus protocol, and explain it with care."}]}
+],[[0,1,2],[1,0,2],[1,0,2],[2,0,1],[1,2,0]],'Maya',(sc,max)=>`<p><strong>${sc} of ${max} points.</strong> ${sc>=8?'Maya felt heard, named a goal, and is willing to connect with the counseling center.':sc>=5?'Maya felt partly heard. Look at the moments marked partly there.':'Try again. Listen and reflect first; advice and referrals land better after a student feels understood.'}</p>
+ <p>Notice the pattern: <strong>attend</strong>, <strong>reflect</strong>, <strong>explore</strong>, <strong>set a small goal</strong>, and <strong>connect warmly</strong>. If a student ever mentions thoughts of harming herself, follow your campus protocol right away (Week 5).</p>`);
+
+const mdl=makeOrder('mdl',['Give the student your full attention and invite them to talk','Listen and reflect what you hear, facts and feelings','Help the student explore what matters most in their situation','Ask what they would like to be different and set a realistic goal','Plan next steps together, including a referral if it is needed','Follow up to see how they are doing'],'mdlCheck','mdlFb','mdlLive');
+$('mdlReset').onclick=()=>mdl.reset();
+
+makeSorter('bar',[
+ {t:'"Counseling is for people with real problems. Mine aren\'t that bad."',a:0,w:'A belief about whether help is needed or deserved. Gentle normalizing can help.'},
+ {t:'"I work 30 hours a week. When would I even go?"',a:1,w:'A practical barrier. Telehealth, flexible hours, or drop-in options may help.'},
+ {t:'"In my family, you keep problems inside the family."',a:2,w:'A cultural and family factor. Respect it, and explore what kinds of support feel acceptable.'},
+ {t:'"I don\'t know where the counseling center is or how to make an appointment."',a:1,w:'A practical barrier you can solve right away, for example by walking them over.'},
+ {t:'"I should be able to handle this on my own."',a:0,w:'A belief about self-reliance, common among many students.'},
+ {t:'"I don\'t think a counselor would understand someone like me."',a:2,w:'An identity and cultural concern. Knowing what counselors and resources are available helps you respond.'},
+ {t:'"What if it goes on my record?"',a:0,w:'A belief or fear about consequences. Explaining confidentiality accurately can lower the barrier.'}
+],['Attitudes and beliefs','Practical barriers','Cultural and identity factors'],'barScore',{quote:false});
+
+</script>
+</body>
+</html>
