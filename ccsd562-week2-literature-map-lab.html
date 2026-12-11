@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature Map Lab | CCSD 562</title>
+<style>
+:root{--brick:#A8353A;--deep:#7C2429;--cream:#F5F2EF;--ink:#262523;--body:#333333;--muted:#5A524B;
+--line:#DDD5CC;--ok:#1E6B3C;--okbg:#EAF6EE;--no:#8A1F24;--nobg:#FBEAEA;--focus:#1F4E6E;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--white);color:var(--body);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 28px}
+.bar{display:flex;border-radius:8px 8px 0 0;overflow:hidden;margin-top:12px}
+.bar span:first-child{background:var(--brick);height:22px;flex:3 1 auto}.bar span:last-child{background:#000;height:22px;flex:1 1 auto}
+header.top{background:var(--cream);border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:18px 24px;margin-bottom:22px}
+header.top p.eyebrow{margin:0 0 4px;color:var(--deep);font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
+h1{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brick)}
+h3{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:18px;margin:16px 0 8px}
+section.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 22px;box-shadow:0 1px 3px rgba(30,20,15,.06)}
+p{margin:0 0 12px}.lead{font-size:17px}
+.muted{color:var(--muted)}
+a{color:var(--deep);text-decoration:underline}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,select,input,textarea{font:inherit}
+button{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:6px;padding:8px 16px;cursor:pointer;margin:4px 8px 4px 0;min-height:44px}
+button:hover{background:var(--deep);border-color:var(--deep)}
+button.ghost{background:#fff;color:var(--deep);border-color:var(--deep)}
+button.ghost:hover{background:var(--cream)}
+button.small{padding:4px 10px;min-height:36px;font-size:14px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{border:1px solid #8C8279;border-radius:6px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:90px}
+label{font-weight:bold;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr minmax(180px,260px);gap:10px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:none}
+.row label{font-weight:normal;color:var(--body)}
+.row .fb{grid-column:1/-1}
+.fb{border-radius:6px;padding:8px 12px;margin:6px 0 0;font-size:15px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:var(--ok);border-left:5px solid var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no);border-left:5px solid var(--no)}
+.fb.info{background:var(--cream);color:var(--ink);border-left:5px solid var(--brick)}
+.score{font-weight:bold;color:var(--ink);margin:10px 0 0}
+.score:empty{display:none}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 12px}
+legend{font-weight:bold;color:var(--ink);padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.opt input{margin-top:6px;width:20px;height:20px;flex:0 0 auto}
+.opt label{font-weight:normal;color:var(--body)}
+ol.order{list-style:none;padding:0;margin:0 0 10px;counter-reset:o}
+ol.order li{counter-increment:o;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:#fff}
+ol.order li::before{content:counter(o);background:var(--deep);color:#fff;border-radius:50%;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+ol.order li .t{flex:1}
+ol.order li.ok{border-color:var(--ok);background:var(--okbg)}ol.order li.no{border-color:var(--no);background:var(--nobg)}
+.convo{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--cream);margin:0 0 12px;max-height:none}
+.msg{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.msg.you{background:#EEF4F8;border-color:#9DB8CC}
+.msg b{color:var(--deep)}
+.choices button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--deep);margin:0 0 8px}
+.choices button:hover{background:var(--cream)}
+.checklist label{font-weight:normal;color:var(--body);display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.checklist input{width:22px;height:22px;margin-top:3px;flex:0 0 auto}
+.progress{height:14px;background:#E8E1D9;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.progress span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:8px;padding:14px;background:#fff}
+.tile h3{margin-top:0}
+.tile .tag{display:inline-block;background:var(--cream);color:var(--deep);font-weight:bold;font-size:13px;border-radius:12px;padding:2px 10px;margin-bottom:6px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--brick);margin-bottom:12px}
+[role=tab]{background:#fff;color:var(--deep);border:2px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;margin:0}
+[role=tab][aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+[role=tabpanel]{padding:4px 2px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:bold;color:var(--deep);min-height:32px;display:list-item}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:15px}
+caption{text-align:left;font-weight:bold;color:var(--deep);padding-bottom:6px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--deep);color:#fff}
+tbody th{font-weight:normal;background:#FAF7F4}
+.preview{white-space:pre-wrap;background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:6px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.field{margin:0 0 12px}.field label{display:block;margin-bottom:4px}.field .hint{font-size:14px;color:var(--muted);margin:2px 0 4px}
+.field input[type=text],.field select{width:100%}
+.stack{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pointsbar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:8px 0 12px;border:1px solid var(--line)}
+.pointsbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.notice{background:#FFF4D6;border:1px solid #E0B85C;border-left:6px solid #B07A12;color:#4A3408;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.privacy{background:#EEF4F8;border:1px solid #9DB8CC;border-left:6px solid #1F4E6E;color:#1B2B38;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.tline td:first-child{white-space:nowrap}
+.code-line{display:grid;grid-template-columns:44px 1fr minmax(170px,230px);gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.code-line .ln{font-weight:bold;color:var(--deep);text-align:right}
+.code-line .q .who{font-weight:bold}
+.code-line .fb{grid-column:2/-1}
+footer.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.row>*{min-width:0}.row select{width:100%}
+@media (max-width:600px){table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:100%}
+table.stack tr{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;overflow:hidden}
+table.stack th,table.stack td{border:none;border-bottom:1px solid var(--line)}
+table.stack td::before{content:attr(data-label) ": ";font-weight:bold;color:var(--ink)}
+.row,.code-line{grid-template-columns:1fr}.code-line .ln{text-align:left}.code-line .fb{grid-column:1}h1{font-size:23px}section.card{padding:16px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="top">
+<p class="eyebrow">CCSD 562: Qualitative Research with Today's Diverse College Students</p>
+<h1>Literature Map Lab</h1>
+<p class="lead">Week 2 grounds your study in what is already known. Practice mapping sources into themes, telling synthesis from summary, and building a strong annotated bibliography entry.</p>
+</header>
+<main>
+<p class="notice">The sources on this page are <strong>fictional summaries</strong> written for practice; do not cite them.</p><section class="card" aria-labelledby="sort19-h"><h2 id="sort19-h">Build a Literature Map</h2><p>Topic: First-generation Latina commuter students&#x27; transition to college. Place each source summary under the theme it supports best.</p><div data-sorter id="sort19"><div class="row" data-answer="First-generation adjustment" data-answer-label="First-generation adjustment" data-why="Learning the hidden rules of college is a core first-generation adjustment finding."><label for="sort19-0">A study of 20 first-generation students found that they relied on trial and error to learn how financial aid and registration work.</label><select id="sort19-0"><option value="">Choose...</option><option value="First-generation adjustment">First-generation adjustment</option><option value="Sense of belonging">Sense of belonging</option><option value="Commuter experience">Commuter experience</option><option value="High school to college transition">High school to college transition</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Sense of belonging" data-answer-label="Sense of belonging" data-why="Validation and feeling at home connect to sense of belonging."><label for="sort19-1">Latina students described faculty validation as the moment they felt they &quot;belonged&quot; in class.</label><select id="sort19-1"><option value="">Choose...</option><option value="First-generation adjustment">First-generation adjustment</option><option value="Sense of belonging">Sense of belonging</option><option value="Commuter experience">Commuter experience</option><option value="High school to college transition">High school to college transition</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Commuter experience" data-answer-label="Commuter experience" data-why="Time on campus and campus space are commuter experience themes."><label for="sort19-2">Commuter students spent an average of under two hours on campus outside class and named a lack of space as a barrier.</label><select id="sort19-2"><option value="">Choose...</option><option value="First-generation adjustment">First-generation adjustment</option><option value="Sense of belonging">Sense of belonging</option><option value="Commuter experience">Commuter experience</option><option value="High school to college transition">High school to college transition</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="High school to college transition" data-answer-label="High school to college transition" data-why="Bridge programs address the move from high school to college."><label for="sort19-3">Students who took a summer bridge program reported more confidence in their first semester.</label><select id="sort19-3"><option value="">Choose...</option><option value="First-generation adjustment">First-generation adjustment</option><option value="Sense of belonging">Sense of belonging</option><option value="Commuter experience">Commuter experience</option><option value="High school to college transition">High school to college transition</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="First-generation adjustment" data-answer-label="First-generation adjustment" data-why="Navigating college without a family guide is part of first-generation adjustment."><label for="sort19-4">First-generation students reported that their families were proud but unable to explain college expectations.</label><select id="sort19-4"><option value="">Choose...</option><option value="First-generation adjustment">First-generation adjustment</option><option value="Sense of belonging">Sense of belonging</option><option value="Commuter experience">Commuter experience</option><option value="High school to college transition">High school to college transition</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Commuter experience" data-answer-label="Commuter experience" data-why="This connects commuter schedules to involvement. It could also inform belonging; note both on your matrix."><label for="sort19-5">Commuters who joined a club with evening meetings reported stronger peer connections.</label><select id="sort19-5"><option value="">Choose...</option><option value="First-generation adjustment">First-generation adjustment</option><option value="Sense of belonging">Sense of belonging</option><option value="Commuter experience">Commuter experience</option><option value="High school to college transition">High school to college transition</option></select><p class="fb" aria-live="polite"></p></div><div class="stack"><button type="button" data-act="check">Check my answers</button><button type="button" class="ghost" data-act="reset">Reset</button></div><p class="score" role="status"></p></div></section><section class="card" aria-labelledby="sort20-h"><h2 id="sort20-h">Synthesis or Summary?</h2><p>Synthesis connects findings across studies within a theme. Summary describes one article at a time. Sort each sentence.</p><div data-sorter id="sort20"><div class="row" data-answer="Synthesis" data-answer-label="Synthesis" data-why="It compares several studies and names the shared pattern."><label for="sort20-0">Across three studies, commuter students linked belonging to having a consistent place on campus (Lee, 2020; Ortiz, 2022; Park, 2023).</label><select id="sort20-0"><option value="">Choose...</option><option value="Synthesis">Synthesis</option><option value="Summary">Summary</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Summary" data-answer-label="Summary" data-why="It reports one study&amp;#x27;s details without connecting to others."><label for="sort20-1">Ortiz (2022) interviewed 14 students. The students were commuters. Ortiz found that they wanted more space.</label><select id="sort20-1"><option value="">Choose...</option><option value="Synthesis">Synthesis</option><option value="Summary">Summary</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Synthesis" data-answer-label="Synthesis" data-why="It shows where studies agree and differ."><label for="sort20-2">While most studies tie validation to faculty, Park (2023) found peers mattered more for transfer students.</label><select id="sort20-2"><option value="">Choose...</option><option value="Synthesis">Synthesis</option><option value="Summary">Summary</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Summary" data-answer-label="Summary" data-why="&amp;quot;The next article&amp;quot; is a sign of article-by-article writing."><label for="sort20-3">The next article, by Lee (2020), was about first-year students.</label><select id="sort20-3"><option value="">Choose...</option><option value="Synthesis">Synthesis</option><option value="Summary">Summary</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Synthesis" data-answer-label="Synthesis" data-why="Naming a gap across the literature is synthesis."><label for="sort20-4">Few studies examine students who are both first-generation and commuters, the gap this study addresses.</label><select id="sort20-4"><option value="">Choose...</option><option value="Synthesis">Synthesis</option><option value="Summary">Summary</option></select><p class="fb" aria-live="polite"></p></div><div class="stack"><button type="button" data-act="check">Check my answers</button><button type="button" class="ghost" data-act="reset">Reset</button></div><p class="score" role="status"></p></div></section><section class="card" aria-labelledby="ord21-h"><h2 id="ord21-h">Order an Annotated Bibliography Entry</h2><p>Arrange the parts of a useful entry.</p><div data-order data-done="That is a complete annotation."><ol class="order"><li data-pos="4"><span class="t">Use: which of your themes it supports and what it suggests for interview questions</span><span class="mark sr-mark"></span><button type="button" class="small ghost" data-up aria-label="Move up: Use: which of your themes it supports and what it suggests for interview questions">Up</button><button type="button" class="small ghost" data-down aria-label="Move down: Use: which of your themes it supports and what it suggests for interview questions">Down</button></li><li data-pos="0"><span class="t">The APA reference</span><span class="mark sr-mark"></span><button type="button" class="small ghost" data-up aria-label="Move up: The APA reference">Up</button><button type="button" class="small ghost" data-down aria-label="Move down: The APA reference">Down</button></li><li data-pos="3"><span class="t">Findings: what they found, with themes or quotes you may use</span><span class="mark sr-mark"></span><button type="button" class="small ghost" data-up aria-label="Move up: Findings: what they found, with themes or quotes you may use">Up</button><button type="button" class="small ghost" data-down aria-label="Move down: Findings: what they found, with themes or quotes you may use">Down</button></li><li data-pos="1"><span class="t">Purpose: what the authors studied and why</span><span class="mark sr-mark"></span><button type="button" class="small ghost" data-up aria-label="Move up: Purpose: what the authors studied and why">Up</button><button type="button" class="small ghost" data-down aria-label="Move down: Purpose: what the authors studied and why">Down</button></li><li data-pos="2"><span class="t">Method: participants and how data were collected and analyzed</span><span class="mark sr-mark"></span><button type="button" class="small ghost" data-up aria-label="Move up: Method: participants and how data were collected and analyzed">Up</button><button type="button" class="small ghost" data-down aria-label="Move down: Method: participants and how data were collected and analyzed">Down</button></li></ol><p class="sr sr-live" aria-live="polite"></p><button type="button" data-act="check">Check my order</button><button type="button" class="ghost" data-act="reset">Clear marks</button><p class="score" role="status"></p></div></section><section class="card" aria-labelledby="mq22-h"><h2 id="mq22-h">Does This Source Qualify?</h2><p>Your Literature Review needs at least 10 empirical, peer-reviewed sources, most published within the last ten years.</p><div data-mcq><fieldset><legend>A 2021 journal article reporting interviews with 18 transfer students.</legend><div class="opt"><input type="radio" name="mq22-0" id="mq22-0-0" data-correct="1" data-why="It is recent, peer-reviewed, and empirical (it reports original data)."><label for="mq22-0-0">Qualifies</label></div><div class="opt"><input type="radio" name="mq22-0" id="mq22-0-1" data-correct="0" data-why="Look again: it is a recent journal article that reports original data."><label for="mq22-0-1">Does not qualify</label></div></fieldset><button type="button" data-act="check">Check my answer</button><p class="fb" role="status"></p></div><div data-mcq><fieldset><legend>A 2023 blog post by a university about its commuter programs.</legend><div class="opt"><input type="radio" name="mq22-1" id="mq22-1-0" data-correct="0" data-why="A blog post is not peer-reviewed research. It may help with background in your Introduction, but it does not count toward the 10."><label for="mq22-1-0">Qualifies</label></div><div class="opt"><input type="radio" name="mq22-1" id="mq22-1-1" data-correct="1" data-why="Right. It is not peer-reviewed research."><label for="mq22-1-1">Does not qualify</label></div></fieldset><button type="button" data-act="check">Check my answer</button><p class="fb" role="status"></p></div><div data-mcq><fieldset><legend>A 1998 peer-reviewed study that started a major line of research on belonging.</legend><div class="opt"><input type="radio" name="mq22-2" id="mq22-2-0" data-correct="1" data-why="Classic studies are fine, but most of your sources should be from the last ten years."><label for="mq22-2-0">Qualifies, as one of a few older sources</label></div><div class="opt"><input type="radio" name="mq22-2" id="mq22-2-1" data-correct="0" data-why="Foundational older studies can be used; just keep most sources current."><label for="mq22-2-1">Never use it</label></div></fieldset><button type="button" data-act="check">Check my answer</button><p class="fb" role="status"></p></div></section><section class="card" aria-labelledby="chk23-h"><h2 id="chk23-h">Literature Review Requirements</h2><p>Check your team&#x27;s draft against the assignment before September 9.</p><div data-checklist id="chk23-box" data-done="Ready for a final proofread." class="checklist"><div class="progress" aria-hidden="true"><span></span></div><p class="status" role="status"></p><fieldset><legend>Literature Review Requirements</legend><label><input type="checkbox" id="chk23-0"> <span>Opens with an introduction to the subgroup and the environmental variables you will research.</span></label><label><input type="checkbox" id="chk23-1"> <span>Uses at least 10 peer-reviewed, empirical sources, most from the last ten years.</span></label><label><input type="checkbox" id="chk23-2"> <span>Is organized by themes, not one article after another.</span></label><label><input type="checkbox" id="chk23-3"> <span>Is 5 to 6 pages, not counting the title and reference pages.</span></label><label><input type="checkbox" id="chk23-4"> <span>Uses no more than two direct quotes.</span></label><label><input type="checkbox" id="chk23-5"> <span>Uses correct APA style in the text and reference list.</span></label><label><input type="checkbox" id="chk23-6"> <span>Every source was checked by a team member (no unverified A.I. citations).</span></label></fieldset></div><p class="muted">Your checks are saved in this browser only.</p></section><section class="card" aria-labelledby="ref24-h"><h2 id="ref24-h">Faith Focus: Searching Out a Matter</h2><p>&quot;It is the glory of God to conceal a matter; to search out a matter is the glory of kings&quot; (Proverbs 25:2, NIV).</p><div data-reflect id="ref24"><div class="field"><label for="ref24-0">How might searching the literature with humility help you see students and experiences you would otherwise overlook?</label><textarea id="ref24-0"></textarea></div><button type="button" class="ghost" data-act="copy">Copy all my responses</button><p class="copied" role="status"></p></div><p class="muted">Your responses stay in this browser only. Nothing is sent or graded.</p></section>
+</main>
+<footer class="foot"><p>Azusa Pacific University. This activity is for practice; nothing you enter is graded or sent anywhere. Names and people in scenarios are fictional.</p></footer>
+</div>
+<script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+function say(el,html,cls){el.className='fb '+(cls||'');el.innerHTML=html}
+window.CCSD={say:say,store:store,$:$,$$:$$};
+// sorters
+$$('[data-sorter]').forEach(function(box){
+  var out=$('.score',box);
+  $('[data-act=check]',box).addEventListener('click',function(){
+    var right=0,rows=$$('.row',box);
+    rows.forEach(function(r){var s=$('select',r),fb=$('.fb',r);
+      if(!s.value){say(fb,'<strong>Choose an answer.</strong>','info');return}
+      if(s.value===r.dataset.answer){right++;say(fb,'<strong>Correct.</strong> '+r.dataset.why,'ok')}
+      else{say(fb,'<strong>Not quite.</strong> The best answer is <strong>'+r.dataset.answerLabel+'</strong>. '+r.dataset.why,'no')}});
+    out.textContent='You sorted '+right+' of '+rows.length+' correctly.';});
+  $('[data-act=reset]',box).addEventListener('click',function(){$$('.row',box).forEach(function(r){$('select',r).value='';say($('.fb',r),'','')});out.textContent=''});
+});
+// multiple choice
+$$('[data-mcq]').forEach(function(box){
+  var fb=$('.fb',box);
+  $('[data-act=check]',box).addEventListener('click',function(){
+    var c=$('input:checked',box);
+    if(!c){say(fb,'<strong>Choose an answer first.</strong>','info');return}
+    say(fb,'<strong>'+(c.dataset.correct==='1'?'Correct.':'Not quite.')+'</strong> '+c.dataset.why,c.dataset.correct==='1'?'ok':'no');});
+});
+// ordering
+$$('[data-order]').forEach(function(box){
+  var list=$('ol',box),live=$('.sr-live',box),out=$('.score',box);
+  function label(li){return $('.t',li).textContent}
+  function renumber(){$$('li',list).forEach(function(li,i){$('[data-up]',li).disabled=i===0;$('[data-down]',li).disabled=i===$$('li',list).length-1;li.className=''})}
+  list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var li=b.closest('li');
+    if(b.hasAttribute('data-up')&&li.previousElementSibling){list.insertBefore(li,li.previousElementSibling)}
+    else if(b.hasAttribute('data-down')&&li.nextElementSibling){list.insertBefore(li.nextElementSibling,li)}
+    renumber();var pos=$$('li',list).indexOf(li)+1;live.textContent=label(li)+' moved to position '+pos+'.';
+    var t=b.hasAttribute('data-up')?$('[data-up]',li):$('[data-down]',li);if(t.disabled){t=b.hasAttribute('data-up')?$('[data-down]',li):$('[data-up]',li)}t.focus();});
+  $('[data-act=check]',box).addEventListener('click',function(){var right=0,items=$$('li',list);
+    items.forEach(function(li,i){var ok=String(i)===li.dataset.pos;li.className=ok?'ok':'no';$('.mark',li).textContent=ok?' (correct position)':' (should be number '+(+li.dataset.pos+1)+')';if(ok)right++});
+    out.textContent=right+' of '+items.length+' are in the right place.'+(right===items.length?' '+box.dataset.done:'');});
+  $('[data-act=reset]',box).addEventListener('click',function(){$$('li',list).forEach(function(li){$('.mark',li).textContent=''});renumber();out.textContent=''});
+  renumber();
+});
+// branching conversation
+$$('[data-branch]').forEach(function(box){
+  var data=JSON.parse($('script[type="application/json"]',box).textContent),log=$('.convo',box),ch=$('.choices',box),sum=$('.score',box),pts=0,n=0;
+  function add(who,text,cls){var d=document.createElement('p');d.className='msg '+(cls||'');d.innerHTML='<b>'+who+':</b> '+text;log.appendChild(d)}
+  function show(id){var node=data.nodes[id];ch.innerHTML='';
+    if(node.say){add(data.name,node.say)}
+    if(node.note){var f=document.createElement('p');f.className='fb info';f.innerHTML=node.note;log.appendChild(f)}
+    if(!node.choices){sum.textContent='Conversation complete. You chose the strongest response '+pts+' of '+n+' times.';var r=document.createElement('button');r.className='ghost';r.textContent='Start the conversation again';r.addEventListener('click',start);ch.appendChild(r);r.focus();return}
+    node.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.innerHTML=c.label;
+      b.addEventListener('click',function(){n++;if(c.best)pts++;add('You',c.label,'you');var f=document.createElement('p');f.className='fb '+(c.best?'ok':'no');f.innerHTML='<strong>'+(c.best?'Strong choice.':'Consider this.')+'</strong> '+c.fb;log.appendChild(f);show(c.next);});
+      ch.appendChild(b)});
+    var first=$('button',ch);if(first&&n>0)first.focus();}
+  function start(){log.innerHTML='';sum.textContent='';pts=0;n=0;show(data.start)}
+  start();
+});
+// checklists
+$$('[data-checklist]').forEach(function(box){
+  var key='ccsd562:'+box.id,boxes=$$('input[type=checkbox]',box),bar=$('.progress span',box),st=$('.status',box);
+  var saved=(store(key)||'').split(',');
+  boxes.forEach(function(b,i){b.checked=saved.indexOf(String(i))>-1});
+  function upd(){var on=boxes.filter(function(b){return b.checked}).length;bar.style.width=(100*on/boxes.length)+'%';
+    st.textContent=on+' of '+boxes.length+' done.'+(on===boxes.length?' '+box.dataset.done:'');
+    store(key,boxes.map(function(b,i){return b.checked?i:''}).filter(String).join(','))}
+  boxes.forEach(function(b){b.addEventListener('change',upd)});upd();
+});
+// tabs
+$$('[role=tablist]').forEach(function(tl){
+  var tabs=$$('[role=tab]',tl);
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%tabs.length;if(k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(k==='Home')j=0;if(k==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(tabs[j],true)}})});
+  sel(tabs[0]);
+});
+// builders
+$$('[data-builder]').forEach(function(box){
+  var cfg=JSON.parse($('script[type="application/json"]',box).textContent),pv=$('.preview',box),fb=$('.fb',box);
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():''}
+  function render(){var t=cfg.template.replace(/\{(\w+)\}/g,function(m,k){var v=val(box.id+'-'+k);return v||('['+cfg.blank[k]+']')});pv.textContent=t;}
+  $$('input,select,textarea',box).forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render)});
+  $('[data-act=check]',box)&&$('[data-act=check]',box).addEventListener('click',function(){var msgs=[];
+    cfg.checks.forEach(function(c){var v=val(box.id+'-'+c.field),re=new RegExp(c.re,'i'),hit=re.test(v);
+      if(c.when==='empty'?!v:(c.when==='match'?hit:!hit))msgs.push(c.msg)});
+    if(msgs.length){say(fb,'<strong>Suggestions:</strong><ul>'+msgs.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>','no')}
+    else{say(fb,'<strong>Looks strong.</strong> '+cfg.ok,'ok')}});
+  $('[data-act=copy]',box)&&$('[data-act=copy]',box).addEventListener('click',function(){copy(pv.textContent,$('.copied',box))});
+  render();
+});
+// reflections
+$$('[data-reflect]').forEach(function(box){
+  var key='ccsd562:'+box.id,tas=$$('textarea',box);
+  var saved={};try{saved=JSON.parse(store(key)||'{}')}catch(e){}
+  tas.forEach(function(t){if(saved[t.id])t.value=saved[t.id];t.addEventListener('input',function(){saved[t.id]=t.value;store(key,JSON.stringify(saved))})});
+  $('[data-act=copy]',box).addEventListener('click',function(){copy(tas.map(function(t){return $('label[for="'+t.id+'"]',box).textContent+'\n'+t.value}).join('\n\n'),$('.copied',box))});
+});
+function copy(text,el){function done(){el.textContent='Copied to your clipboard.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){el.textContent='Select the text and copy it with your keyboard.'}document.body.removeChild(t)}}
+window.CCSD.copy=copy;
+// finder
+$$('[data-finder]').forEach(function(box){var s=$('select',box),o=$('.fb',box);s.addEventListener('change',function(){var opt=s.options[s.selectedIndex];if(!s.value){say(o,'','');return}say(o,opt.dataset.answer,'info')})});
+// resize for Canvas
+function post(){var h=Math.ceil(document.documentElement.scrollHeight);try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}catch(e){}}
+window.addEventListener('load',post);window.addEventListener('resize',post);
+if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}else{setInterval(post,1000)}
+})();
+</script>
+
+</body>
+</html>

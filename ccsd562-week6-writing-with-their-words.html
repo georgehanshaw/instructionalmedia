@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing with Their Words | CCSD 562</title>
+<style>
+:root{--brick:#A8353A;--deep:#7C2429;--cream:#F5F2EF;--ink:#262523;--body:#333333;--muted:#5A524B;
+--line:#DDD5CC;--ok:#1E6B3C;--okbg:#EAF6EE;--no:#8A1F24;--nobg:#FBEAEA;--focus:#1F4E6E;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--white);color:var(--body);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 28px}
+.bar{display:flex;border-radius:8px 8px 0 0;overflow:hidden;margin-top:12px}
+.bar span:first-child{background:var(--brick);height:22px;flex:3 1 auto}.bar span:last-child{background:#000;height:22px;flex:1 1 auto}
+header.top{background:var(--cream);border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:18px 24px;margin-bottom:22px}
+header.top p.eyebrow{margin:0 0 4px;color:var(--deep);font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
+h1{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brick)}
+h3{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:18px;margin:16px 0 8px}
+section.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 22px;box-shadow:0 1px 3px rgba(30,20,15,.06)}
+p{margin:0 0 12px}.lead{font-size:17px}
+.muted{color:var(--muted)}
+a{color:var(--deep);text-decoration:underline}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,select,input,textarea{font:inherit}
+button{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:6px;padding:8px 16px;cursor:pointer;margin:4px 8px 4px 0;min-height:44px}
+button:hover{background:var(--deep);border-color:var(--deep)}
+button.ghost{background:#fff;color:var(--deep);border-color:var(--deep)}
+button.ghost:hover{background:var(--cream)}
+button.small{padding:4px 10px;min-height:36px;font-size:14px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{border:1px solid #8C8279;border-radius:6px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:90px}
+label{font-weight:bold;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr minmax(180px,260px);gap:10px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:none}
+.row label{font-weight:normal;color:var(--body)}
+.row .fb{grid-column:1/-1}
+.fb{border-radius:6px;padding:8px 12px;margin:6px 0 0;font-size:15px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:var(--ok);border-left:5px solid var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no);border-left:5px solid var(--no)}
+.fb.info{background:var(--cream);color:var(--ink);border-left:5px solid var(--brick)}
+.score{font-weight:bold;color:var(--ink);margin:10px 0 0}
+.score:empty{display:none}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 12px}
+legend{font-weight:bold;color:var(--ink);padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.opt input{margin-top:6px;width:20px;height:20px;flex:0 0 auto}
+.opt label{font-weight:normal;color:var(--body)}
+ol.order{list-style:none;padding:0;margin:0 0 10px;counter-reset:o}
+ol.order li{counter-increment:o;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:#fff}
+ol.order li::before{content:counter(o);background:var(--deep);color:#fff;border-radius:50%;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+ol.order li .t{flex:1}
+ol.order li.ok{border-color:var(--ok);background:var(--okbg)}ol.order li.no{border-color:var(--no);background:var(--nobg)}
+.convo{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--cream);margin:0 0 12px;max-height:none}
+.msg{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.msg.you{background:#EEF4F8;border-color:#9DB8CC}
+.msg b{color:var(--deep)}
+.choices button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--deep);margin:0 0 8px}
+.choices button:hover{background:var(--cream)}
+.checklist label{font-weight:normal;color:var(--body);display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.checklist input{width:22px;height:22px;margin-top:3px;flex:0 0 auto}
+.progress{height:14px;background:#E8E1D9;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.progress span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:8px;padding:14px;background:#fff}
+.tile h3{margin-top:0}
+.tile .tag{display:inline-block;background:var(--cream);color:var(--deep);font-weight:bold;font-size:13px;border-radius:12px;padding:2px 10px;margin-bottom:6px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--brick);margin-bottom:12px}
+[role=tab]{background:#fff;color:var(--deep);border:2px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;margin:0}
+[role=tab][aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+[role=tabpanel]{padding:4px 2px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:bold;color:var(--deep);min-height:32px;display:list-item}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:15px}
+caption{text-align:left;font-weight:bold;color:var(--deep);padding-bottom:6px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--deep);color:#fff}
+tbody th{font-weight:normal;background:#FAF7F4}
+.preview{white-space:pre-wrap;background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:6px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.field{margin:0 0 12px}.field label{display:block;margin-bottom:4px}.field .hint{font-size:14px;color:var(--muted);margin:2px 0 4px}
+.field input[type=text],.field select{width:100%}
+.stack{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pointsbar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:8px 0 12px;border:1px solid var(--line)}
+.pointsbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.notice{background:#FFF4D6;border:1px solid #E0B85C;border-left:6px solid #B07A12;color:#4A3408;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.privacy{background:#EEF4F8;border:1px solid #9DB8CC;border-left:6px solid #1F4E6E;color:#1B2B38;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.tline td:first-child{white-space:nowrap}
+.code-line{display:grid;grid-template-columns:44px 1fr minmax(170px,230px);gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.code-line .ln{font-weight:bold;color:var(--deep);text-align:right}
+.code-line .q .who{font-weight:bold}
+.code-line .fb{grid-column:2/-1}
+footer.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.row>*{min-width:0}.row select{width:100%}
+@media (max-width:600px){table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:100%}
+table.stack tr{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;overflow:hidden}
+table.stack th,table.stack td{border:none;border-bottom:1px solid var(--line)}
+table.stack td::before{content:attr(data-label) ": ";font-weight:bold;color:var(--ink)}
+.row,.code-line{grid-template-columns:1fr}.code-line .ln{text-align:left}.code-line .fb{grid-column:1}h1{font-size:23px}section.card{padding:16px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="top">
+<p class="eyebrow">CCSD 562: Qualitative Research with Today's Diverse College Students</p>
+<h1>Writing with Their Words</h1>
+<p class="lead">Week 6 is about writing qualitatively. Practice placing details in the Method section, choosing quotes that carry a theme, and stating your positionality.</p>
+</header>
+<main>
+<section class="card" aria-labelledby="sort42-h"><h2 id="sort42-h">Which Method Subsection?</h2><p>Sort each sentence into the Method subsection where it belongs.</p><div data-sorter id="sort42"><div class="row" data-answer="Participants" data-answer-label="Participants" data-why="It describes who took part."><label for="sort42-0">Nine first-generation Latina commuter students, ages 18 to 24, participated.</label><select id="sort42-0"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Materials" data-answer-label="Materials" data-why="It describes the instrument and where its questions came from."><label for="sort42-1">The interview protocol included 10 open-ended questions drawn from our four literature themes.</label><select id="sort42-1"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Procedure" data-answer-label="Procedure" data-why="Sampling and recruitment belong in Procedure."><label for="sort42-2">We recruited participants through the commuter student association&#x27;s newsletter, a convenience sample.</label><select id="sort42-2"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Analysis" data-answer-label="Analysis" data-why="It explains how data were analyzed."><label for="sort42-3">Two team members coded each transcript, then met to reconcile codes into categories and themes.</label><select id="sort42-3"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Researcher Positionality" data-answer-label="Researcher Positionality" data-why="It names the researcher&amp;#x27;s lens and what they did about it."><label for="sort42-4">As a former commuter myself, I expected parking to dominate; I wrote memos to check that assumption.</label><select id="sort42-4"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Procedure" data-answer-label="Procedure" data-why="How interviews were conducted belongs in Procedure."><label for="sort42-5">Interviews lasted 25 to 40 minutes and were recorded with APU Zoom.</label><select id="sort42-5"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Analysis" data-answer-label="Analysis" data-why="Use of field notes in analysis belongs in Analysis."><label for="sort42-6">Field notes were used to add context about tone and setting when interpreting codes.</label><select id="sort42-6"><option value="">Choose...</option><option value="Participants">Participants</option><option value="Materials">Materials</option><option value="Procedure">Procedure</option><option value="Analysis">Analysis</option><option value="Researcher Positionality">Researcher Positionality</option></select><p class="fb" aria-live="polite"></p></div><div class="stack"><button type="button" data-act="check">Check my answers</button><button type="button" class="ghost" data-act="reset">Reset</button></div><p class="score" role="status"></p></div></section><section class="card" aria-labelledby="mq43-h"><h2 id="mq43-h">Choose the Quote That Carries the Theme</h2><p>The best quote is vivid, specific, and clearly illustrates the theme in the participant&#x27;s own words.</p><div data-mcq><fieldset><legend>Theme: Belonging is built in small spaces. Which quote fits best?</legend><div class="opt"><input type="radio" name="mq43-0" id="mq43-0-0" data-correct="0" data-why="Vivid, but it shows the absence of belonging, not how space builds it. It may fit a different theme."><label for="mq43-0-0">&quot;I feel like a visitor here, not a student.&quot;</label></div><div class="opt"><input type="radio" name="mq43-0" id="mq43-0-1" data-correct="1" data-why="It shows a specific space leading to connection, exactly the theme."><label for="mq43-0-1">&quot;Once I found the corner table in the library, I finally had a place that was mine. I started seeing the same faces.&quot;</label></div><div class="opt"><input type="radio" name="mq43-0" id="mq43-0-2" data-correct="0" data-why="Too vague to carry a theme."><label for="mq43-0-2">&quot;Campus is fine, I guess.&quot;</label></div></fieldset><button type="button" data-act="check">Check my answer</button><p class="fb" role="status"></p></div><div data-mcq><fieldset><legend>Theme: One relationship can change everything. Which quote fits best?</legend><div class="opt"><input type="radio" name="mq43-1" id="mq43-1-0" data-correct="1" data-why="A specific person, action, and impact."><label for="mq43-1-0">&quot;Dr. M. stayed after class and asked how I was doing. That changed everything.&quot;</label></div><div class="opt"><input type="radio" name="mq43-1" id="mq43-1-1" data-correct="0" data-why="General; it does not show change."><label for="mq43-1-1">&quot;Professors here are nice.&quot;</label></div><div class="opt"><input type="radio" name="mq43-1" id="mq43-1-2" data-correct="0" data-why="Not related to the theme."><label for="mq43-1-2">&quot;I have a lot of classes.&quot;</label></div></fieldset><button type="button" data-act="check">Check my answer</button><p class="fb" role="status"></p></div></section><section class="card" aria-labelledby="bld44-h"><h2 id="bld44-h">Format a Participant Quote</h2><p>Quote participants with a pseudonym and transcript line so readers can trace each one.</p><div data-builder id="bld44"><script type="application/json">{"template": "As {name} explained, \"{quote}\" ({name}, line {line}).", "blank": {"name": "pseudonym", "line": "transcript line or lines", "quote": "the quote (participant's exact words)"}, "checks": [{"field": "name", "re": "^$", "when": "match", "msg": "Add a pseudonym. Never use a real name."}, {"field": "line", "re": "^\\d+(-\\d+)?$", "when": "nomatch", "msg": "Use a line number or range, such as 9 or 41-43."}, {"field": "quote", "re": "^(\\S+\\s+){39,}\\S+", "when": "match", "msg": "This quote has 40 or more words. In APA 7, put it in an indented block quote without quotation marks."}, {"field": "quote", "re": "^$", "when": "match", "msg": "Paste the participant's exact words."}], "ok": "Pseudonym and line are cited. Follow the quote with your own sentence explaining what it shows."}</script><div class="field"><label for="bld44-name">Pseudonym</label><input type="text" id="bld44-name" placeholder="Ana"></div><div class="field"><label for="bld44-line">Transcript line or lines</label><p class="hint" id="bld44-line-h">For example: 9 or 41-43</p><input type="text" id="bld44-line" aria-describedby="bld44-line-h" placeholder="9"></div><div class="field"><label for="bld44-quote">The quote (participant&#x27;s exact words)</label><textarea id="bld44-quote" placeholder="I feel like a visitor here, not a student."></textarea></div><h3>Your draft</h3><p class="preview" aria-live="off"></p><button type="button" data-act="check">Check my draft</button><button type="button" class="ghost" data-act="copy">Copy my draft</button><p class="copied" role="status"></p><div class="fb" role="status"></div></div></section><section class="card" aria-labelledby="bld45-h"><h2 id="bld45-h">Draft Your Positionality Statement</h2><p>Answer three questions in a sentence or two each. Your Final Paper includes one paragraph from each team member.</p><div data-builder id="bld45"><script type="application/json">{"template": "{connect} {expect} {did}", "blank": {"connect": "how do your identity and experience connect you to, or separate you from, this subgroup?", "expect": "what did you expect to find, and why?", "did": "what did you do so your expectations did not shape the findings?"}, "checks": [{"field": "connect", "re": "^$", "when": "match", "msg": "Describe your connection to, or distance from, the subgroup."}, {"field": "expect", "re": "^$", "when": "match", "msg": "Name at least one expectation or assumption."}, {"field": "did", "re": "^$", "when": "match", "msg": "Name a strategy, such as reflexive memos, team coding, or member checking."}], "ok": "You named your lens, an expectation, and a strategy. That is the core of a positionality statement."}</script><div class="field"><label for="bld45-connect">How do your identity and experience connect you to, or separate you from, this subgroup?</label><textarea id="bld45-connect" placeholder="I am a first-generation graduate who lived on campus, so I share part of my participants&#x27; experience but not their commute."></textarea></div><div class="field"><label for="bld45-expect">What did you expect to find, and why?</label><textarea id="bld45-expect" placeholder="I expected finances to be the main barrier."></textarea></div><div class="field"><label for="bld45-did">What did you do so your expectations did not shape the findings?</label><textarea id="bld45-did" placeholder="I wrote a reflexive memo after each interview and coded with a teammate."></textarea></div><h3>Your draft</h3><p class="preview" aria-live="off"></p><button type="button" data-act="check">Check my draft</button><button type="button" class="ghost" data-act="copy">Copy my draft</button><p class="copied" role="status"></p><div class="fb" role="status"></div></div></section><section class="card" aria-labelledby="ref46-h"><h2 id="ref46-h">Faith Focus: Speak Up for Others</h2><p>&quot;Speak up for those who cannot speak for themselves, for the rights of all who are destitute&quot; (Proverbs 31:8, NIV).</p><div data-reflect id="ref46"><div class="field"><label for="ref46-0">When you write up your findings, you carry other people&#x27;s words into rooms they may never enter. How will you represent your participants faithfully and with dignity?</label><textarea id="ref46-0"></textarea></div><button type="button" class="ghost" data-act="copy">Copy all my responses</button><p class="copied" role="status"></p></div><p class="muted">Your responses stay in this browser only. Nothing is sent or graded.</p></section>
+</main>
+<footer class="foot"><p>Azusa Pacific University. This activity is for practice; nothing you enter is graded or sent anywhere. Names and people in scenarios are fictional.</p></footer>
+</div>
+<script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+function say(el,html,cls){el.className='fb '+(cls||'');el.innerHTML=html}
+window.CCSD={say:say,store:store,$:$,$$:$$};
+// sorters
+$$('[data-sorter]').forEach(function(box){
+  var out=$('.score',box);
+  $('[data-act=check]',box).addEventListener('click',function(){
+    var right=0,rows=$$('.row',box);
+    rows.forEach(function(r){var s=$('select',r),fb=$('.fb',r);
+      if(!s.value){say(fb,'<strong>Choose an answer.</strong>','info');return}
+      if(s.value===r.dataset.answer){right++;say(fb,'<strong>Correct.</strong> '+r.dataset.why,'ok')}
+      else{say(fb,'<strong>Not quite.</strong> The best answer is <strong>'+r.dataset.answerLabel+'</strong>. '+r.dataset.why,'no')}});
+    out.textContent='You sorted '+right+' of '+rows.length+' correctly.';});
+  $('[data-act=reset]',box).addEventListener('click',function(){$$('.row',box).forEach(function(r){$('select',r).value='';say($('.fb',r),'','')});out.textContent=''});
+});
+// multiple choice
+$$('[data-mcq]').forEach(function(box){
+  var fb=$('.fb',box);
+  $('[data-act=check]',box).addEventListener('click',function(){
+    var c=$('input:checked',box);
+    if(!c){say(fb,'<strong>Choose an answer first.</strong>','info');return}
+    say(fb,'<strong>'+(c.dataset.correct==='1'?'Correct.':'Not quite.')+'</strong> '+c.dataset.why,c.dataset.correct==='1'?'ok':'no');});
+});
+// ordering
+$$('[data-order]').forEach(function(box){
+  var list=$('ol',box),live=$('.sr-live',box),out=$('.score',box);
+  function label(li){return $('.t',li).textContent}
+  function renumber(){$$('li',list).forEach(function(li,i){$('[data-up]',li).disabled=i===0;$('[data-down]',li).disabled=i===$$('li',list).length-1;li.className=''})}
+  list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var li=b.closest('li');
+    if(b.hasAttribute('data-up')&&li.previousElementSibling){list.insertBefore(li,li.previousElementSibling)}
+    else if(b.hasAttribute('data-down')&&li.nextElementSibling){list.insertBefore(li.nextElementSibling,li)}
+    renumber();var pos=$$('li',list).indexOf(li)+1;live.textContent=label(li)+' moved to position '+pos+'.';
+    var t=b.hasAttribute('data-up')?$('[data-up]',li):$('[data-down]',li);if(t.disabled){t=b.hasAttribute('data-up')?$('[data-down]',li):$('[data-up]',li)}t.focus();});
+  $('[data-act=check]',box).addEventListener('click',function(){var right=0,items=$$('li',list);
+    items.forEach(function(li,i){var ok=String(i)===li.dataset.pos;li.className=ok?'ok':'no';$('.mark',li).textContent=ok?' (correct position)':' (should be number '+(+li.dataset.pos+1)+')';if(ok)right++});
+    out.textContent=right+' of '+items.length+' are in the right place.'+(right===items.length?' '+box.dataset.done:'');});
+  $('[data-act=reset]',box).addEventListener('click',function(){$$('li',list).forEach(function(li){$('.mark',li).textContent=''});renumber();out.textContent=''});
+  renumber();
+});
+// branching conversation
+$$('[data-branch]').forEach(function(box){
+  var data=JSON.parse($('script[type="application/json"]',box).textContent),log=$('.convo',box),ch=$('.choices',box),sum=$('.score',box),pts=0,n=0;
+  function add(who,text,cls){var d=document.createElement('p');d.className='msg '+(cls||'');d.innerHTML='<b>'+who+':</b> '+text;log.appendChild(d)}
+  function show(id){var node=data.nodes[id];ch.innerHTML='';
+    if(node.say){add(data.name,node.say)}
+    if(node.note){var f=document.createElement('p');f.className='fb info';f.innerHTML=node.note;log.appendChild(f)}
+    if(!node.choices){sum.textContent='Conversation complete. You chose the strongest response '+pts+' of '+n+' times.';var r=document.createElement('button');r.className='ghost';r.textContent='Start the conversation again';r.addEventListener('click',start);ch.appendChild(r);r.focus();return}
+    node.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.innerHTML=c.label;
+      b.addEventListener('click',function(){n++;if(c.best)pts++;add('You',c.label,'you');var f=document.createElement('p');f.className='fb '+(c.best?'ok':'no');f.innerHTML='<strong>'+(c.best?'Strong choice.':'Consider this.')+'</strong> '+c.fb;log.appendChild(f);show(c.next);});
+      ch.appendChild(b)});
+    var first=$('button',ch);if(first&&n>0)first.focus();}
+  function start(){log.innerHTML='';sum.textContent='';pts=0;n=0;show(data.start)}
+  start();
+});
+// checklists
+$$('[data-checklist]').forEach(function(box){
+  var key='ccsd562:'+box.id,boxes=$$('input[type=checkbox]',box),bar=$('.progress span',box),st=$('.status',box);
+  var saved=(store(key)||'').split(',');
+  boxes.forEach(function(b,i){b.checked=saved.indexOf(String(i))>-1});
+  function upd(){var on=boxes.filter(function(b){return b.checked}).length;bar.style.width=(100*on/boxes.length)+'%';
+    st.textContent=on+' of '+boxes.length+' done.'+(on===boxes.length?' '+box.dataset.done:'');
+    store(key,boxes.map(function(b,i){return b.checked?i:''}).filter(String).join(','))}
+  boxes.forEach(function(b){b.addEventListener('change',upd)});upd();
+});
+// tabs
+$$('[role=tablist]').forEach(function(tl){
+  var tabs=$$('[role=tab]',tl);
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%tabs.length;if(k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(k==='Home')j=0;if(k==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(tabs[j],true)}})});
+  sel(tabs[0]);
+});
+// builders
+$$('[data-builder]').forEach(function(box){
+  var cfg=JSON.parse($('script[type="application/json"]',box).textContent),pv=$('.preview',box),fb=$('.fb',box);
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():''}
+  function render(){var t=cfg.template.replace(/\{(\w+)\}/g,function(m,k){var v=val(box.id+'-'+k);return v||('['+cfg.blank[k]+']')});pv.textContent=t;}
+  $$('input,select,textarea',box).forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render)});
+  $('[data-act=check]',box)&&$('[data-act=check]',box).addEventListener('click',function(){var msgs=[];
+    cfg.checks.forEach(function(c){var v=val(box.id+'-'+c.field),re=new RegExp(c.re,'i'),hit=re.test(v);
+      if(c.when==='empty'?!v:(c.when==='match'?hit:!hit))msgs.push(c.msg)});
+    if(msgs.length){say(fb,'<strong>Suggestions:</strong><ul>'+msgs.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>','no')}
+    else{say(fb,'<strong>Looks strong.</strong> '+cfg.ok,'ok')}});
+  $('[data-act=copy]',box)&&$('[data-act=copy]',box).addEventListener('click',function(){copy(pv.textContent,$('.copied',box))});
+  render();
+});
+// reflections
+$$('[data-reflect]').forEach(function(box){
+  var key='ccsd562:'+box.id,tas=$$('textarea',box);
+  var saved={};try{saved=JSON.parse(store(key)||'{}')}catch(e){}
+  tas.forEach(function(t){if(saved[t.id])t.value=saved[t.id];t.addEventListener('input',function(){saved[t.id]=t.value;store(key,JSON.stringify(saved))})});
+  $('[data-act=copy]',box).addEventListener('click',function(){copy(tas.map(function(t){return $('label[for="'+t.id+'"]',box).textContent+'\n'+t.value}).join('\n\n'),$('.copied',box))});
+});
+function copy(text,el){function done(){el.textContent='Copied to your clipboard.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){el.textContent='Select the text and copy it with your keyboard.'}document.body.removeChild(t)}}
+window.CCSD.copy=copy;
+// finder
+$$('[data-finder]').forEach(function(box){var s=$('select',box),o=$('.fb',box);s.addEventListener('change',function(){var opt=s.options[s.selectedIndex];if(!s.value){say(o,'','');return}say(o,opt.dataset.answer,'info')})});
+// resize for Canvas
+function post(){var h=Math.ceil(document.documentElement.scrollHeight);try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}catch(e){}}
+window.addEventListener('load',post);window.addEventListener('resize',post);
+if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}else{setInterval(post,1000)}
+})();
+</script>
+
+</body>
+</html>

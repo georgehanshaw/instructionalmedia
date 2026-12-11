@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips for Success | CCSD 562</title>
+<style>
+:root{--brick:#A8353A;--deep:#7C2429;--cream:#F5F2EF;--ink:#262523;--body:#333333;--muted:#5A524B;
+--line:#DDD5CC;--ok:#1E6B3C;--okbg:#EAF6EE;--no:#8A1F24;--nobg:#FBEAEA;--focus:#1F4E6E;--white:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--white);color:var(--body);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 28px}
+.bar{display:flex;border-radius:8px 8px 0 0;overflow:hidden;margin-top:12px}
+.bar span:first-child{background:var(--brick);height:22px;flex:3 1 auto}.bar span:last-child{background:#000;height:22px;flex:1 1 auto}
+header.top{background:var(--cream);border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:18px 24px;margin-bottom:22px}
+header.top p.eyebrow{margin:0 0 4px;color:var(--deep);font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
+h1{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:28px;line-height:1.25;margin:0 0 8px}
+h2{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brick)}
+h3{font-family:Georgia,'Times New Roman',serif;color:var(--deep);font-size:18px;margin:16px 0 8px}
+section.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 22px;box-shadow:0 1px 3px rgba(30,20,15,.06)}
+p{margin:0 0 12px}.lead{font-size:17px}
+.muted{color:var(--muted)}
+a{color:var(--deep);text-decoration:underline}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,select,input,textarea{font:inherit}
+button{background:var(--brick);color:#fff;border:2px solid var(--brick);border-radius:6px;padding:8px 16px;cursor:pointer;margin:4px 8px 4px 0;min-height:44px}
+button:hover{background:var(--deep);border-color:var(--deep)}
+button.ghost{background:#fff;color:var(--deep);border-color:var(--deep)}
+button.ghost:hover{background:var(--cream)}
+button.small{padding:4px 10px;min-height:36px;font-size:14px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{border:1px solid #8C8279;border-radius:6px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:90px}
+label{font-weight:bold;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr minmax(180px,260px);gap:10px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:none}
+.row label{font-weight:normal;color:var(--body)}
+.row .fb{grid-column:1/-1}
+.fb{border-radius:6px;padding:8px 12px;margin:6px 0 0;font-size:15px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:var(--ok);border-left:5px solid var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no);border-left:5px solid var(--no)}
+.fb.info{background:var(--cream);color:var(--ink);border-left:5px solid var(--brick)}
+.score{font-weight:bold;color:var(--ink);margin:10px 0 0}
+.score:empty{display:none}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 12px}
+legend{font-weight:bold;color:var(--ink);padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.opt input{margin-top:6px;width:20px;height:20px;flex:0 0 auto}
+.opt label{font-weight:normal;color:var(--body)}
+ol.order{list-style:none;padding:0;margin:0 0 10px;counter-reset:o}
+ol.order li{counter-increment:o;display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:#fff}
+ol.order li::before{content:counter(o);background:var(--deep);color:#fff;border-radius:50%;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+ol.order li .t{flex:1}
+ol.order li.ok{border-color:var(--ok);background:var(--okbg)}ol.order li.no{border-color:var(--no);background:var(--nobg)}
+.convo{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--cream);margin:0 0 12px;max-height:none}
+.msg{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.msg.you{background:#EEF4F8;border-color:#9DB8CC}
+.msg b{color:var(--deep)}
+.choices button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--deep);margin:0 0 8px}
+.choices button:hover{background:var(--cream)}
+.checklist label{font-weight:normal;color:var(--body);display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.checklist input{width:22px;height:22px;margin-top:3px;flex:0 0 auto}
+.progress{height:14px;background:#E8E1D9;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.progress span{display:block;height:100%;background:var(--brick);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-top:6px solid var(--brick);border-radius:8px;padding:14px;background:#fff}
+.tile h3{margin-top:0}
+.tile .tag{display:inline-block;background:var(--cream);color:var(--deep);font-weight:bold;font-size:13px;border-radius:12px;padding:2px 10px;margin-bottom:6px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--brick);margin-bottom:12px}
+[role=tab]{background:#fff;color:var(--deep);border:2px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;margin:0}
+[role=tab][aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+[role=tabpanel]{padding:4px 2px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 0 8px;background:#fff}
+summary{cursor:pointer;font-weight:bold;color:var(--deep);min-height:32px;display:list-item}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:15px}
+caption{text-align:left;font-weight:bold;color:var(--deep);padding-bottom:6px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--deep);color:#fff}
+tbody th{font-weight:normal;background:#FAF7F4}
+.preview{white-space:pre-wrap;background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:6px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.field{margin:0 0 12px}.field label{display:block;margin-bottom:4px}.field .hint{font-size:14px;color:var(--muted);margin:2px 0 4px}
+.field input[type=text],.field select{width:100%}
+.stack{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pointsbar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:8px 0 12px;border:1px solid var(--line)}
+.pointsbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.notice{background:#FFF4D6;border:1px solid #E0B85C;border-left:6px solid #B07A12;color:#4A3408;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.privacy{background:#EEF4F8;border:1px solid #9DB8CC;border-left:6px solid #1F4E6E;color:#1B2B38;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.tline td:first-child{white-space:nowrap}
+.code-line{display:grid;grid-template-columns:44px 1fr minmax(170px,230px);gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.code-line .ln{font-weight:bold;color:var(--deep);text-align:right}
+.code-line .q .who{font-weight:bold}
+.code-line .fb{grid-column:2/-1}
+footer.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.row>*{min-width:0}.row select{width:100%}
+@media (max-width:600px){table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:100%}
+table.stack tr{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;overflow:hidden}
+table.stack th,table.stack td{border:none;border-bottom:1px solid var(--line)}
+table.stack td::before{content:attr(data-label) ": ";font-weight:bold;color:var(--ink)}
+.row,.code-line{grid-template-columns:1fr}.code-line .ln{text-align:left}.code-line .fb{grid-column:1}h1{font-size:23px}section.card{padding:16px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<header class="top">
+<p class="eyebrow">CCSD 562: Qualitative Research with Today's Diverse College Students</p>
+<h1>Tips for Success</h1>
+<p class="lead">Practical tools to stay on track: check your progress, plan your research design, test the A.I. and late-work policies, and estimate your grade.</p>
+</header>
+<main>
+<section class="card" aria-labelledby="fnd8-h"><h2 id="fnd8-h">Am I On Track?</h2><p>Choose the week you are in to see what should be done by the end of it.</p><div data-finder class="field"><label for="fnd8-s">I am in...</label><select id="fnd8-s"><option value="">Choose a question...</option><option value="0" data-answer="Read Start Here and the project Overview and Timeline. Form a team, choose a subgroup, and register for CITI.">Week 1 (Wednesday, August 26)</option><option value="1" data-answer="Before class: confirm your team and subgroup. By 11:59 PM: upload your CITI completion report. This week: agree on literature review themes and divide the searching.">Week 2 (Wednesday, September 2)</option><option value="2" data-answer="By 11:59 PM: your individual Introduction, and your team&amp;#x27;s Literature Review and Informed Consent Form. Once the consent form is approved, start recruiting (more people than you need).">Week 3 (Wednesday, September 9)</option><option value="3" data-answer="Bring your draft protocol to class. By 11:59 PM: submit your Interview and Focus Group Protocols. Schedule interviews as soon as both are approved.">Week 4 (Wednesday, September 16)</option><option value="4" data-answer="Nothing is due. Keep interviewing; transcribe and write field notes after each interview. Start a team codebook.">Week 5 (Wednesday, September 23)</option><option value="5" data-answer="Finish interviewing if you can (aim for about October 4). Start drafting your Method section and positionality statement.">Week 6 (Wednesday, September 30)</option><option value="6" data-answer="By 11:59 PM: your Transcripts and Field Notes. Outline your presentation and your class discussion activity.">Week 7 (Wednesday, October 7)</option><option value="7" data-answer="Present in class. By 11:59 PM: Final Paper (one member), Reflective Paper, and Research Team Contribution Review. No late work after Friday, October 16, 5:00 PM.">Week 8 (Wednesday, October 14)</option></select><div class="fb" role="status"></div></div></section><section class="card" aria-labelledby="s9-h"><h2 id="s9-h">Plan Your Research Design</h2><p>Every study needs at least nine participants, and every team member conducts and transcribes at least one interview. Enter your team size and design to check your plan.</p><div id="dp"><div class="field"><label for="dp-size">Number of team members</label><input type="number" id="dp-size" min="1" max="10" inputmode="numeric"></div><div class="field"><label for="dp-opt">Research design</label><select id="dp-opt"><option value="">Choose...</option><option value="A">Option A: focus group plus six interviews</option><option value="B">Option B: three interviews per member</option></select></div><button type="button" data-act="calc">Check my plan</button><div class="fb" role="status"></div></div></section><section class="card" aria-labelledby="sort10-h"><h2 id="sort10-h">A.I. and Data: Allowed or Not?</h2><p>A.I. tools are allowed in this course if you disclose them. Protecting participants comes first. Sort each situation.</p><div data-sorter id="sort10"><div class="row" data-answer="Allowed with disclosure" data-answer-label="Allowed with disclosure" data-why="Disclose the tool, how you used it, and add the appendix with your exchange."><label for="sort10-0">Asking Google Gemini to brainstorm search terms for your literature review.</label><select id="sort10-0"><option value="">Choose...</option><option value="Allowed with disclosure">Allowed with disclosure</option><option value="Not allowed">Not allowed</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Not allowed" data-answer-label="Not allowed" data-why="Never paste anything that could identify a participant into an A.I. tool."><label for="sort10-1">Pasting an interview transcript that still has a participant&#x27;s name into an A.I. chatbot.</label><select id="sort10-1"><option value="">Choose...</option><option value="Allowed with disclosure">Allowed with disclosure</option><option value="Not allowed">Not allowed</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Allowed with disclosure" data-answer-label="Allowed with disclosure" data-why="Fact-check the summary against the articles and disclose the use in your appendix."><label for="sort10-2">Using NotebookLM to summarize published articles you downloaded from the library.</label><select id="sort10-2"><option value="">Choose...</option><option value="Allowed with disclosure">Allowed with disclosure</option><option value="Not allowed">Not allowed</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Not allowed" data-answer-label="Not allowed" data-why="A.I. tools can invent sources. Every source must be one you have found and read."><label for="sort10-3">Adding a citation an A.I. tool suggested, without checking that the article exists.</label><select id="sort10-3"><option value="">Choose...</option><option value="Allowed with disclosure">Allowed with disclosure</option><option value="Not allowed">Not allowed</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Not allowed" data-answer-label="Not allowed" data-why="Recordings stay in your APU accounts only, such as APU Zoom cloud, APU Google Drive, or OneDrive."><label for="sort10-4">Uploading an interview recording to a free transcription app on your personal phone.</label><select id="sort10-4"><option value="">Choose...</option><option value="Allowed with disclosure">Allowed with disclosure</option><option value="Not allowed">Not allowed</option></select><p class="fb" aria-live="polite"></p></div><div class="row" data-answer="Allowed with disclosure" data-answer-label="Allowed with disclosure" data-why="Say so in your work and include the exchange, with the parts you adopted highlighted."><label for="sort10-5">Asking an A.I. tool to suggest clearer wording for a paragraph of your reflective paper.</label><select id="sort10-5"><option value="">Choose...</option><option value="Allowed with disclosure">Allowed with disclosure</option><option value="Not allowed">Not allowed</option></select><p class="fb" aria-live="polite"></p></div><div class="stack"><button type="button" data-act="check">Check my answers</button><button type="button" class="ghost" data-act="reset">Reset</button></div><p class="score" role="status"></p></div></section><section class="card" aria-labelledby="s11-h"><h2 id="s11-h">Late Work and Proofreading Calculator</h2><p>Assignments lose 5% of their points for each day late, and work that was clearly not proofread loses 20%. Try a scenario.</p><div id="lc"><div class="field"><label for="lc-pts">Points possible</label><input type="number" id="lc-pts" min="0" value="20"></div><div class="field"><label for="lc-score">Rubric score before deductions</label><input type="number" id="lc-score" min="0" value="18"></div><div class="field"><label for="lc-days">Days late</label><input type="number" id="lc-days" min="0" value="1"></div><div class="checklist"><label><input type="checkbox" id="lc-proof"> <span>The work has many grammatical errors (not proofread)</span></label></div><button type="button" data-act="calc">Calculate</button><div class="fb" role="status"></div></div></section><section class="card" aria-labelledby="s12-h"><h2 id="s12-h">What-If Grade Calculator</h2><p>Enter scores you have earned or expect. Blank items are left out, so you can see where you stand now.</p><div id="wg" data-scale="[[&quot;A&quot;, 0.95], [&quot;A-&quot;, 0.92], [&quot;B+&quot;, 0.89], [&quot;B&quot;, 0.84], [&quot;B-&quot;, 0.81], [&quot;C+&quot;, 0.78], [&quot;C&quot;, 0.73], [&quot;C-&quot;, 0.7], [&quot;D&quot;, 0.65], [&quot;F&quot;, 0.0]]"><div class="field"><label for="wg-citi">CITI Certification: Social and Behavioral Research Basic (out of 5)</label><input type="number" id="wg-citi" min="0" max="5" step="0.25" data-max="5"></div><div class="field"><label for="wg-intro">Qualitative Research Project: Introduction (out of 10)</label><input type="number" id="wg-intro" min="0" max="10" step="0.25" data-max="10"></div><div class="field"><label for="wg-litrev">Qualitative Research Project: Literature Review (out of 20)</label><input type="number" id="wg-litrev" min="0" max="20" step="0.25" data-max="20"></div><div class="field"><label for="wg-consent">Qualitative Research Project: Informed Consent Form (out of 5)</label><input type="number" id="wg-consent" min="0" max="5" step="0.25" data-max="5"></div><div class="field"><label for="wg-transcripts">Qualitative Research Project: Transcripts and Field Notes (out of 5)</label><input type="number" id="wg-transcripts" min="0" max="5" step="0.25" data-max="5"></div><div class="field"><label for="wg-presentation">Qualitative Research Project: Presentation of Findings (out of 20)</label><input type="number" id="wg-presentation" min="0" max="20" step="0.25" data-max="20"></div><div class="field"><label for="wg-final">Qualitative Research Project: Final Paper (out of 30)</label><input type="number" id="wg-final" min="0" max="30" step="0.25" data-max="30"></div><div class="field"><label for="wg-participation">Class Participation and Reflective Paper (out of 5)</label><input type="number" id="wg-participation" min="0" max="5" step="0.25" data-max="5"></div><button type="button" data-act="calc">Calculate my grade</button><div class="fb" role="status"></div></div><table class=""><caption>Grade scale</caption><thead><tr><th scope="col">Grade</th><th scope="col">Percent</th></tr></thead><tbody><tr><th scope="row">A</th><td data-label="Percent">95-100</td></tr><tr><th scope="row">A-</th><td data-label="Percent">92-94</td></tr><tr><th scope="row">B+</th><td data-label="Percent">89-91</td></tr><tr><th scope="row">B</th><td data-label="Percent">84-88</td></tr><tr><th scope="row">B-</th><td data-label="Percent">81-83</td></tr><tr><th scope="row">C+</th><td data-label="Percent">78-80</td></tr><tr><th scope="row">C</th><td data-label="Percent">73-77</td></tr><tr><th scope="row">C-</th><td data-label="Percent">70-72</td></tr><tr><th scope="row">D</th><td data-label="Percent">65-69 (no credit for graduate work)</td></tr><tr><th scope="row">F</th><td data-label="Percent">0-64 (no credit for graduate work)</td></tr></tbody></table></section><section class="card" aria-labelledby="s13-h"><h2 id="s13-h">Habits That Help</h2><details><summary>Start the big readings early</summary><p>Week 2 reading is substantial, and three items are due in Week 3. Start the Week 2 readings during Week 1.</p></details><details><summary>Recruit early, and recruit more than you need</summary><p>Data collection cannot start until your consent form is approved. Line up possible participants while you wait, and plan for some to cancel.</p></details><details><summary>Transcribe within a day of each interview</summary><p>Memory fades fast. Correct the Zoom transcript, number the lines, and write field notes the same day.</p></details><details><summary>Hold short weekly team check-ins</summary><p>Ten minutes to confirm who is doing what keeps the work fair and surfaces problems early.</p></details><details><summary>Get a second reader</summary><p>Unproofread work loses 20%. Trade papers with a teammate or visit the APU Writing Center.</p></details><details><summary>Do not miss class</summary><p>Missing one class may lower your grade by one letter, and missing more than two means you will not pass. Presentations cannot be made up.</p></details></section>
+</main>
+<footer class="foot"><p>Azusa Pacific University. This activity is for practice; nothing you enter is graded or sent anywhere. Names and people in scenarios are fictional.</p></footer>
+</div>
+<script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+function say(el,html,cls){el.className='fb '+(cls||'');el.innerHTML=html}
+window.CCSD={say:say,store:store,$:$,$$:$$};
+// sorters
+$$('[data-sorter]').forEach(function(box){
+  var out=$('.score',box);
+  $('[data-act=check]',box).addEventListener('click',function(){
+    var right=0,rows=$$('.row',box);
+    rows.forEach(function(r){var s=$('select',r),fb=$('.fb',r);
+      if(!s.value){say(fb,'<strong>Choose an answer.</strong>','info');return}
+      if(s.value===r.dataset.answer){right++;say(fb,'<strong>Correct.</strong> '+r.dataset.why,'ok')}
+      else{say(fb,'<strong>Not quite.</strong> The best answer is <strong>'+r.dataset.answerLabel+'</strong>. '+r.dataset.why,'no')}});
+    out.textContent='You sorted '+right+' of '+rows.length+' correctly.';});
+  $('[data-act=reset]',box).addEventListener('click',function(){$$('.row',box).forEach(function(r){$('select',r).value='';say($('.fb',r),'','')});out.textContent=''});
+});
+// multiple choice
+$$('[data-mcq]').forEach(function(box){
+  var fb=$('.fb',box);
+  $('[data-act=check]',box).addEventListener('click',function(){
+    var c=$('input:checked',box);
+    if(!c){say(fb,'<strong>Choose an answer first.</strong>','info');return}
+    say(fb,'<strong>'+(c.dataset.correct==='1'?'Correct.':'Not quite.')+'</strong> '+c.dataset.why,c.dataset.correct==='1'?'ok':'no');});
+});
+// ordering
+$$('[data-order]').forEach(function(box){
+  var list=$('ol',box),live=$('.sr-live',box),out=$('.score',box);
+  function label(li){return $('.t',li).textContent}
+  function renumber(){$$('li',list).forEach(function(li,i){$('[data-up]',li).disabled=i===0;$('[data-down]',li).disabled=i===$$('li',list).length-1;li.className=''})}
+  list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var li=b.closest('li');
+    if(b.hasAttribute('data-up')&&li.previousElementSibling){list.insertBefore(li,li.previousElementSibling)}
+    else if(b.hasAttribute('data-down')&&li.nextElementSibling){list.insertBefore(li.nextElementSibling,li)}
+    renumber();var pos=$$('li',list).indexOf(li)+1;live.textContent=label(li)+' moved to position '+pos+'.';
+    var t=b.hasAttribute('data-up')?$('[data-up]',li):$('[data-down]',li);if(t.disabled){t=b.hasAttribute('data-up')?$('[data-down]',li):$('[data-up]',li)}t.focus();});
+  $('[data-act=check]',box).addEventListener('click',function(){var right=0,items=$$('li',list);
+    items.forEach(function(li,i){var ok=String(i)===li.dataset.pos;li.className=ok?'ok':'no';$('.mark',li).textContent=ok?' (correct position)':' (should be number '+(+li.dataset.pos+1)+')';if(ok)right++});
+    out.textContent=right+' of '+items.length+' are in the right place.'+(right===items.length?' '+box.dataset.done:'');});
+  $('[data-act=reset]',box).addEventListener('click',function(){$$('li',list).forEach(function(li){$('.mark',li).textContent=''});renumber();out.textContent=''});
+  renumber();
+});
+// branching conversation
+$$('[data-branch]').forEach(function(box){
+  var data=JSON.parse($('script[type="application/json"]',box).textContent),log=$('.convo',box),ch=$('.choices',box),sum=$('.score',box),pts=0,n=0;
+  function add(who,text,cls){var d=document.createElement('p');d.className='msg '+(cls||'');d.innerHTML='<b>'+who+':</b> '+text;log.appendChild(d)}
+  function show(id){var node=data.nodes[id];ch.innerHTML='';
+    if(node.say){add(data.name,node.say)}
+    if(node.note){var f=document.createElement('p');f.className='fb info';f.innerHTML=node.note;log.appendChild(f)}
+    if(!node.choices){sum.textContent='Conversation complete. You chose the strongest response '+pts+' of '+n+' times.';var r=document.createElement('button');r.className='ghost';r.textContent='Start the conversation again';r.addEventListener('click',start);ch.appendChild(r);r.focus();return}
+    node.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.innerHTML=c.label;
+      b.addEventListener('click',function(){n++;if(c.best)pts++;add('You',c.label,'you');var f=document.createElement('p');f.className='fb '+(c.best?'ok':'no');f.innerHTML='<strong>'+(c.best?'Strong choice.':'Consider this.')+'</strong> '+c.fb;log.appendChild(f);show(c.next);});
+      ch.appendChild(b)});
+    var first=$('button',ch);if(first&&n>0)first.focus();}
+  function start(){log.innerHTML='';sum.textContent='';pts=0;n=0;show(data.start)}
+  start();
+});
+// checklists
+$$('[data-checklist]').forEach(function(box){
+  var key='ccsd562:'+box.id,boxes=$$('input[type=checkbox]',box),bar=$('.progress span',box),st=$('.status',box);
+  var saved=(store(key)||'').split(',');
+  boxes.forEach(function(b,i){b.checked=saved.indexOf(String(i))>-1});
+  function upd(){var on=boxes.filter(function(b){return b.checked}).length;bar.style.width=(100*on/boxes.length)+'%';
+    st.textContent=on+' of '+boxes.length+' done.'+(on===boxes.length?' '+box.dataset.done:'');
+    store(key,boxes.map(function(b,i){return b.checked?i:''}).filter(String).join(','))}
+  boxes.forEach(function(b){b.addEventListener('change',upd)});upd();
+});
+// tabs
+$$('[role=tablist]').forEach(function(tl){
+  var tabs=$$('[role=tab]',tl);
+  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%tabs.length;if(k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(k==='Home')j=0;if(k==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(tabs[j],true)}})});
+  sel(tabs[0]);
+});
+// builders
+$$('[data-builder]').forEach(function(box){
+  var cfg=JSON.parse($('script[type="application/json"]',box).textContent),pv=$('.preview',box),fb=$('.fb',box);
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():''}
+  function render(){var t=cfg.template.replace(/\{(\w+)\}/g,function(m,k){var v=val(box.id+'-'+k);return v||('['+cfg.blank[k]+']')});pv.textContent=t;}
+  $$('input,select,textarea',box).forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render)});
+  $('[data-act=check]',box)&&$('[data-act=check]',box).addEventListener('click',function(){var msgs=[];
+    cfg.checks.forEach(function(c){var v=val(box.id+'-'+c.field),re=new RegExp(c.re,'i'),hit=re.test(v);
+      if(c.when==='empty'?!v:(c.when==='match'?hit:!hit))msgs.push(c.msg)});
+    if(msgs.length){say(fb,'<strong>Suggestions:</strong><ul>'+msgs.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>','no')}
+    else{say(fb,'<strong>Looks strong.</strong> '+cfg.ok,'ok')}});
+  $('[data-act=copy]',box)&&$('[data-act=copy]',box).addEventListener('click',function(){copy(pv.textContent,$('.copied',box))});
+  render();
+});
+// reflections
+$$('[data-reflect]').forEach(function(box){
+  var key='ccsd562:'+box.id,tas=$$('textarea',box);
+  var saved={};try{saved=JSON.parse(store(key)||'{}')}catch(e){}
+  tas.forEach(function(t){if(saved[t.id])t.value=saved[t.id];t.addEventListener('input',function(){saved[t.id]=t.value;store(key,JSON.stringify(saved))})});
+  $('[data-act=copy]',box).addEventListener('click',function(){copy(tas.map(function(t){return $('label[for="'+t.id+'"]',box).textContent+'\n'+t.value}).join('\n\n'),$('.copied',box))});
+});
+function copy(text,el){function done(){el.textContent='Copied to your clipboard.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){el.textContent='Select the text and copy it with your keyboard.'}document.body.removeChild(t)}}
+window.CCSD.copy=copy;
+// finder
+$$('[data-finder]').forEach(function(box){var s=$('select',box),o=$('.fb',box);s.addEventListener('change',function(){var opt=s.options[s.selectedIndex];if(!s.value){say(o,'','');return}say(o,opt.dataset.answer,'info')})});
+// resize for Canvas
+function post(){var h=Math.ceil(document.documentElement.scrollHeight);try{parent.postMessage(JSON.stringify({subject:'lti.frameResize',height:h}),'*')}catch(e){}}
+window.addEventListener('load',post);window.addEventListener('resize',post);
+if(window.ResizeObserver){new ResizeObserver(post).observe(document.body)}else{setInterval(post,1000)}
+})();
+</script>
+<script>
+(function(){var C=window.CCSD;
+// design planner
+var dp=document.getElementById('dp');if(dp){var out=dp.querySelector('.fb');
+ dp.querySelector('[data-act=calc]').addEventListener('click',function(){
+  var n=parseInt(document.getElementById('dp-size').value,10),o=document.getElementById('dp-opt').value;
+  if(!n||n<1||!o){C.say(out,'<strong>Enter your team size and choose a design.</strong>','info');return}
+  var msg=[],ok=true;
+  if(o==='A'){msg.push('Option A: one focus group plus six individual interviews.');
+   var per=Math.ceil(6/n);msg.push('Six interviews across '+n+' members is about '+per+' each (every member must do at least one).');
+   if(n>6){ok=false;msg.push('With more than six members, someone would have no interview. Add interviews so everyone conducts and transcribes at least one.')}
+   msg.push('To reach nine participants, your focus group needs at least 3 people. Recruit 5 or 6, since attendance often drops.');}
+  else{var t=3*n;msg.push('Option B: three interviews per member = '+t+' interviews.');
+   if(t<9){ok=false;msg.push('That is fewer than nine participants. Option B needs at least three members, or choose Option A.')}else{msg.push('That meets the nine-participant minimum.')}}
+  msg.push('Plan to finish interviewing by about October 4 so transcripts are ready October 7.');
+  C.say(out,'<strong>'+(ok?'Your plan works.':'Adjust your plan.')+'</strong><ul><li>'+msg.join('</li><li>')+'</li></ul>',ok?'ok':'no');});}
+// late calculator
+var lc=document.getElementById('lc');if(lc){var lo=lc.querySelector('.fb');
+ lc.querySelector('[data-act=calc]').addEventListener('click',function(){
+  var pts=parseFloat(document.getElementById('lc-pts').value),sc=parseFloat(document.getElementById('lc-score').value),d=parseInt(document.getElementById('lc-days').value,10)||0,pr=document.getElementById('lc-proof').checked;
+  if(isNaN(pts)||isNaN(sc)){C.say(lo,'<strong>Enter the points possible and the rubric score.</strong>','info');return}
+  var late=Math.min(1,0.05*d)*pts,proof=pr?0.2*pts:0,fin=Math.max(0,sc-late-proof);
+  C.say(lo,'<strong>Estimated score: '+fin.toFixed(2)+' of '+pts+'.</strong> Late deduction: '+late.toFixed(2)+' ('+(5*d)+'% of the points possible). Proofreading deduction: '+proof.toFixed(2)+'. Remember: no late work is accepted after Friday, October 16, at 5:00 PM.',d||pr?'no':'ok');});}
+// what-if grade
+var wg=document.getElementById('wg');if(wg){var wo=wg.querySelector('.fb'),scale=JSON.parse(wg.dataset.scale);
+ function calc(){var tot=0,max=0,blank=0;wg.querySelectorAll('input[data-max]').forEach(function(i){var m=parseFloat(i.dataset.max),v=parseFloat(i.value);
+   if(isNaN(v)){blank++;return}v=Math.max(0,Math.min(m,v));tot+=v;max+=m});
+  if(!max){C.say(wo,'<strong>Enter at least one score.</strong>','info');return}
+  var pct=100*tot/max,letter='F';for(var k=0;k<scale.length;k++){if(pct>=scale[k][1]*100){letter=scale[k][0];break}}
+  C.say(wo,'<strong>'+tot.toFixed(1)+' of '+max+' points entered = '+pct.toFixed(1)+'% ('+letter+').</strong>'+(blank?' '+blank+' item(s) left blank are not counted yet.':''),'info');}
+ wg.querySelector('[data-act=calc]').addEventListener('click',calc);}
+})();
+</script>
+</body>
+</html>
